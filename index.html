@@ -129,7 +129,7 @@ nav .links a[aria-current=page]{color:#fff453}
 @media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
 .lfilt{display:grid;gap:8px;margin:6px 0 22px}.frow{display:flex;align-items:center;gap:12px}.frow>span{flex:none;width:2.5em;font-size:14px;font-weight:700;color:var(--mute)}.lfilt .filters{margin:0}.lfilt .filters button{min-height:38px;padding:4px 14px}.lfilt .filters button[aria-pressed=true]{background:#2a2a2c;color:#fff;border-color:#2a2a2c}
-.lempty{color:var(--mute);padding:20px 0}
+.lempty{color:var(--mute);padding:28px 0;text-align:center;line-height:1.9}
 .lsub{font-size:18px;margin:22px 0 10px}.lsub:first-child{margin-top:0}
 .mbr{display:none}@media(max-width:600px){.mbr{display:inline}}
 .card .ghost2{margin-top:auto;align-self:flex-start;background:var(--soft);color:var(--ink);border:1px solid var(--line);min-height:44px;gap:0}
@@ -559,7 +559,7 @@ if(LISTINGS.length){$('#more').hidden=false;
  const card=x=>'<a class="lcard" href="'+esc(x.url)+'" target="_blank" rel="noopener"><span class="tag">'+esc(x.tag)+'</span><h3>'+esc(x.title)+'</h3>'+(x.meta?'<span class="meta">'+esc(x.meta)+'</span>':'')+(x.price?'<span class="pr">'+esc(x.price)+'</span>':'')+'<span class="go591" aria-hidden="true">→</span></a>';
  const paintF=()=>{document.querySelectorAll('#lfilt .filters').forEach(d=>{const k=d.dataset.f;d.innerHTML=OPT[k].map(o=>'<button type="button" aria-pressed="'+(F[k]===o)+'" data-v="'+esc(o)+'">'+esc(o)+'</button>').join('')});$('#subRow').hidden=F.kind==='全部';$('#subRow span').textContent=F.kind==='出租'?'房型':'方案'};
  const paintL=()=>{const L=LISTINGS.filter(x=>(F.city==='全部'||city(x)===F.city)&&(F.kind==='全部'||kind(x)===F.kind)&&(F.sub==='全部'||sub(x)===F.sub));
-  $('#lgrid').innerHTML=L.length?uniq(L.map(x=>x.cat)).map(c=>'<h3 class="lsub">'+esc(c)+'</h3><div class="lgrid">'+L.filter(x=>x.cat===c).map(card).join('')+'</div>').join(''):'<p class="lempty">目前沒有符合的物件，換個條件看看。</p>'};
+  $('#lgrid').innerHTML=L.length?uniq(L.map(x=>x.cat)).map(c=>'<h3 class="lsub">'+esc(c)+'</h3><div class="lgrid">'+L.filter(x=>x.cat===c).map(card).join('')+'</div>').join(''):'<p class="lempty">這裡暫時空空的 (｡•́︿•̀｡)<br>我們正在努力找更多好物件，敬請期待！</p>'};
  $('#lfilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentElement.dataset.f;F[k]=b.dataset.v;if(k==='kind')F.sub='全部';paintF();paintL()});
  paintF();paintL();}
 $('#tel1').textContent=CONTACT.tel1;$('#tel2').textContent=CONTACT.tel2;
