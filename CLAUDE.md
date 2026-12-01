@@ -35,6 +35,14 @@
 2. 用 headless Chrome 分別截 375px（手機）與 1280px（電腦）寬度，確認版面；清單頁用 `index.html#id` 開。
 3. commit 訊息寫清楚改了什麼，推到 `main`。
 
+## 頁面結構
+單一 `index.html`，用網址 `#` 切換頁面（`route()`）：首頁（`#top` 或空白：搜尋框、照片牆、四個入口）、`#lists` 資訊清單、`#rooms` 空間出租（府中商務中心＋所有刊登物件）、`#book` 預約看房、`#contact` 聯絡我們、`#清單id` 單一清單頁。區塊用 `data-pg` 標記屬於哪一頁。
+
+## 591 物件（`LISTINGS`）
+「空間出租」頁的「所有刊登物件」。一筆一張卡片，依 `cat`（住宅／辦公／商用）分組：
+`{cat,tag,title,meta,price,url}`。住宅網址 `https://rent.591.com.tw/編號`，商用 `https://business.591.com.tw/rent/編號`。
+使用者授權可用 Claude in Chrome 讀取自家 591 會員中心（開啟中的物件、租屋住宅／商用套餐物件）更新清單；只讀不改。不寫限時優惠文字（會過期）。
+
 ## 其他常改設定（都在 `<script>` 裡）
 - `LINES`：房客、商辦、房東三個 LINE 連結
 - `SOCIAL`：FB、IG、YouTube；`LINK591` 留空不顯示

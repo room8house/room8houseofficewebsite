@@ -109,6 +109,26 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 #rooms .feat li,#rooms table{background:light-dark(var(--card),#d9d4c3);color:light-dark(var(--ink),#2a2a2c)}
 #rooms td,#rooms th{border-color:light-dark(var(--line),#c4bea9)}
 #rooms.band{padding-top:clamp(20px,2.5vw,36px);padding-bottom:clamp(20px,2.5vw,36px)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.lcard{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.lcard:hover{border-color:#2a2a2c;transform:translateY(-2px)}
+.lcard .tag{align-self:flex-start;background:#fff453;color:#2a2a2c;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px}
+.lcard h3{font-size:18px;line-height:1.35}
+.lcard .meta{color:var(--mute);font-size:14px}
+.lcard .pr{font-weight:900;font-size:20px;white-space:nowrap}
+.lcard .go591{margin-top:auto;padding-top:6px;font-weight:700;font-size:14px;text-decoration:underline;text-decoration-color:#fff453;text-decoration-thickness:3px;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.lcard{transition:none}.lcard:hover{transform:none}}
+.off{display:none!important}
+nav .links a[aria-current=page]{color:#fff453}
+.hometiles{padding-top:clamp(24px,3vw,44px)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:var(--ink);min-height:120px;transition:border-color .15s,transform .15s}
+.tile:hover{border-color:#2a2a2c;transform:translateY(-2px)}
+.tile b{font-size:19px}.tile span{color:var(--mute);font-size:14px}
+.tile i{font-style:normal;margin-top:auto;font-weight:700;font-size:14px;text-decoration:underline;text-decoration-color:#fff453;text-decoration-thickness:3px;text-underline-offset:3px}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+.lsub{font-size:18px;margin:22px 0 10px}.lsub:first-child{margin-top:0}
 .mbr{display:none}@media(max-width:600px){.mbr{display:inline}}
 .card .ghost2{margin-top:auto;align-self:flex-start;background:var(--soft);color:var(--ink);border:1px solid var(--line);min-height:44px;gap:0}
 @media(max-width:600px){.paper .scroll{overflow:visible}table.tx{min-width:0;background:none}table.tx thead{display:none}table.tx tr{display:block;background:#fff;border:1px solid #e8e1c4;border-radius:10px;padding:8px 12px;margin-bottom:8px}table.tx td{display:block;border:0;padding:3px 0}table.tx td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:#8a8578}table.tx td:first-child{font-weight:700;font-size:15px}table.tx td:first-child::before{display:none}}
@@ -199,7 +219,7 @@ footer small{color:#9a9a9a}
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="logo" href="#top"><img src="logo-h.png" alt="Room8 Dream House 心寓" width="160" height="48"></a>
+  <a class="logo" href="#top" aria-label="回到首頁"><img src="logo-h.png" alt="Room8 Dream House 心寓" width="160" height="48"></a>
   <div class="links"><a href="#lists">資訊清單</a><a href="#rooms">空間出租</a><a href="#book">預約看房</a><a href="#contact">聯絡我們</a></div>
 </div></nav>
 
@@ -208,7 +228,7 @@ footer small{color:#9a9a9a}
   <div id="listBody"></div>
   <p style="margin-top:28px"><a class="back" href="#" id="toTop">↑ 回到最上面</a>　<a class="back" href="#book">預約看房</a>　<a class="back" id="ownerCta2" target="_blank" rel="noopener" href="#contact">委託我們</a></p>
 </div></section>
-<header class="hero band" id="top"><div class="wrap">
+<header class="hero band" id="top" data-pg="home"><div class="wrap">
   <div>
     <h1>看完影片，<br>輸入留言關鍵字領清單</h1>
     
@@ -228,14 +248,18 @@ footer small{color:#9a9a9a}
   </div>
 </div></header>
 
-<section class="band" id="lists"><div class="wrap">
+<section class="band hometiles" id="home" data-pg="home"><div class="wrap">
+  <div class="tiles" id="tiles"></div>
+</div></section>
+
+<section class="band" id="lists" data-pg="lists"><div class="wrap">
   <h2>影片提到的資訊清單</h2>
-  <p class="lead">每份清單都有自己的連結，可以貼在影片說明欄或置頂留言，觀眾點了直接打開。</p>
+  <p class="lead">點清單就能打開完整內容，也可以在首頁輸入影片裡的關鍵字。</p>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
 </div></section>
 
-<section class="band listing" id="rooms"><div class="wrap">
+<section class="band listing" id="rooms" data-pg="rooms"><div class="wrap">
   <h2>府中商務中心｜板橋共享辦公室出租</h2>
   <p class="lead">全新裝潢的 1～10 人獨立辦公室，可辦工商登記、配合帳務、法律諮詢。<br>新北市板橋區四川路一段，府中捷運站步行約 10 分鐘。</p>
   <div class="lst">
@@ -264,7 +288,13 @@ footer small{color:#9a9a9a}
   </div>
 </div></section>
 
-<section class="band" id="book" style="background:var(--soft)"><div class="wrap">
+<section class="band" id="more" data-pg="rooms" hidden><div class="wrap">
+  <h2>所有刊登物件</h2>
+  <p class="lead">點卡片到 591 看照片、地點和完整資訊。</p>
+  <div class="lgrid" id="lgrid"></div>
+</div></section>
+
+<section class="band" id="book" data-pg="book" style="background:var(--soft)"><div class="wrap">
   <h2>預約看房／參觀工作室</h2>
   <p class="callout">一次填好我們需要的資料，按<mark>「產生預約訊息」</mark>複製貼到 LINE，我們幫你安排。</p>
   <div class="rules"><b>入住提醒</b><span>屋內禁菸、禁八大行業</span><span>帶看免服務費，成交收取服務費</span></div>
@@ -302,7 +332,7 @@ footer small{color:#9a9a9a}
   </form>
 </div></section>
 
-<section class="band" id="contact"><div class="wrap">
+<section class="band" id="contact" data-pg="contact"><div class="wrap">
   <h2>找對的窗口，回覆更快</h2>
   <p class="lead">依你的身份加對應的 LINE 官方帳號，由負責的專人回覆。</p>
   <div class="who" id="who"></div>
@@ -312,7 +342,7 @@ footer small{color:#9a9a9a}
 
 <footer class="band"><div class="wrap">
   <div><img src="logo-h.png" alt="Room8 Dream House" width="220" height="65" style="display:block;margin-bottom:8px;height:auto;max-width:100%"><small>工作室・商務空間・租售服務</small></div>
-  <div>林小姐 <span id="tel1"></span>　徐先生 <span id="tel2"></span><div class="socials mini" id="socials2"></div></div>
+  <div><span class="nw">林小姐 <span id="tel1"></span></span>　<span class="nw">徐先生 <span id="tel2"></span></span><div class="socials mini" id="socials2"></div></div>
   <small style="flex-basis:100%">資訊清單為一般性整理，法規與補助以政府最新公告為準。</small>
   <div class="legal" id="legal"></div>
 </div></footer>
@@ -347,6 +377,17 @@ const PHOTOS=[
  {label:'Room8 房間照片 13',color:'#2a2a2c',img:'photos/13.jpg'},
  {label:'Room8 房間照片 14',color:'#2a2a2c',img:'photos/14.jpg'},
  {label:'Room8 房間照片 15',color:'#2a2a2c',img:'photos/15.jpg'}
+];
+/* 591 物件清單：新增一筆就多一張卡片；全部刪光，整個「更多物件」區塊就不顯示 */
+const LISTINGS=[
+ {cat:'住宅',tag:'雅房',title:'昆陽站精裝共生雅房',meta:'台北市南港區・忠孝東路六段・5.5 坪',price:'$10,000 / 月',url:'https://rent.591.com.tw/17973302'},
+ {cat:'住宅',tag:'雅房',title:'汐止電梯雅房・近國泰醫院',meta:'新北市汐止區・建成路・5 坪',price:'$7,900 / 月',url:'https://rent.591.com.tw/21741575'},
+ {cat:'住宅',tag:'套房',title:'桃園經國路精裝套房',meta:'桃園市桃園區・經國路・5 坪',price:'$8,500 / 月',url:'https://rent.591.com.tw/21739017'},
+ {cat:'住宅',tag:'雅房',title:'林口街雅房・近廣慈站',meta:'台北市信義區・林口街・5.5 坪',price:'$9,800 / 月',url:'https://rent.591.com.tw/22325362'},
+ {cat:'辦公／商用',tag:'辦公室',title:'府中商務中心｜共享辦公室',meta:'新北市板橋區・四川路一段・1～10 人',price:'$8,900 / 月起',url:'https://business.591.com.tw/rent/21899331'},
+ {cat:'辦公／商用',tag:'借址登記',title:'工商登記／虛擬辦公室',meta:'新北市板橋區・四川路一段',price:'$1,700 / 月',url:'https://business.591.com.tw/rent/21899397'},
+ {cat:'辦公／商用',tag:'場地',title:'板橋府中展場／多功能場地（可日租）',meta:'新北市板橋區・四川路一段・15 坪',price:'$35,000 / 月',url:'https://business.591.com.tw/rent/22142331'},
+ {cat:'辦公／商用',tag:'辦公室',title:'台北車站旁辦公室｜三鐵共構',meta:'台北市中正區・忠孝西路一段・23.5 坪',price:'$38,000 / 月',url:'https://business.591.com.tw/rent/22056377'}
 ];
 /* 591 物件連結：審核通過或有刊登後填入網址，留空就不顯示 */
 const LINK591='';
@@ -496,6 +537,7 @@ $('#roomBook').addEventListener('click',()=>{$('#bType').value='商務／辦公�
 const COMPANY=[['公司名稱','唐昕空間設計有限公司'],['統一編號','94167306'],['地址','105 臺北市松山區東勢里南京東路四段 75 號 4 樓之 1'],['不動產經紀人','廖凱恩（114）新北經字第 004875 號'],['不動產營業員','蔡昕諭（112）登字第 446964 號']];
 $('#legal').innerHTML=COMPANY.filter(c=>c[1]).map(c=>'<span>'+esc(c[0])+'：'+esc(c[1])+'</span>').join('');
 $('#toTop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+if(LISTINGS.length){$('#more').hidden=false;const card=x=>'<a class="lcard" href="'+esc(x.url)+'" target="_blank" rel="noopener"><span class="tag">'+esc(x.tag)+'</span><h3>'+esc(x.title)+'</h3>'+(x.meta?'<span class="meta">'+esc(x.meta)+'</span>':'')+(x.price?'<span class="pr">'+esc(x.price)+'</span>':'')+'<span class="go591">在 591 查看 →</span></a>';$('#lgrid').outerHTML='<div id="lgrid">'+[...new Set(LISTINGS.map(x=>x.cat))].map(c=>'<h3 class="lsub">'+esc(c)+'</h3><div class="lgrid">'+LISTINGS.filter(x=>x.cat===c).map(card).join('')+'</div>').join('')+'</div>'}
 $('#tel1').textContent=CONTACT.tel1;$('#tel2').textContent=CONTACT.tel2;
 $('#who').innerHTML=Object.values(LINES).map(l=>'<div class="card'+(l.url?'':' soon')+'"><div class="kw">'+esc(l.name)+'</div><h3>'+esc(l.who)+'</h3><p>'+esc(l.desc)+'</p>'+(l.url?'<a class="btn line" href="'+esc(l.url)+'" target="_blank" rel="noopener">加入 LINE</a>':'<span class="btn">即將開放</span>')+'</div>').join('');
 const soc=SOCIAL.filter(s=>s.url||!s.hide).map(s=>s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>':'<span>'+esc(s.name)+' 即將上線</span>').join('');
@@ -524,12 +566,17 @@ function show(l,q){
   document.querySelectorAll('#listBody .cl').forEach(b=>b.onclick=()=>copy(location.href.split('#')[0]+'#'+l.id));
   document.title=l.title+'｜Room8 心寓';
 }
-const homeEls=()=>[...document.querySelectorAll('body > header.hero, body > section:not(#listView)')];
+const PG={lists:'lists',rooms:'rooms',more:'rooms',book:'book',contact:'contact'};
+const PGT={lists:'資訊清單',rooms:'空間出租',book:'預約看房',contact:'聯絡我們'};
+$('#tiles').innerHTML=[['#lists','資訊清單',LISTS.length+' 份影片提到的清單','看清單'],['#rooms','空間出租',(LISTINGS.length||'')+(LISTINGS.length?' 個物件・住宅與辦公室':'住宅與辦公室'),'看物件'],['#book','預約看房','填好資料，一鍵貼到 LINE','去預約'],['#contact','聯絡我們','房客、商辦、房東專屬 LINE','找窗口']].map(t=>'<a class="tile" href="'+t[0]+'"><b>'+t[1]+'</b><span>'+esc(t[2])+'</span><i>'+t[3]+' →</i></a>').join('');
+const setNav=p=>document.querySelectorAll('nav .links a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 function route(){
-  const id=location.hash.slice(1);const l=LISTS.find(x=>x.id===id);
-  if(l){homeEls().forEach(e=>e.hidden=true);$('#listView').hidden=false;show(l);scrollTo(0,0);return}
-  $('#listView').hidden=true;homeEls().forEach(e=>e.hidden=false);document.title='Room8心寓官方網站';
-  const t=id&&document.getElementById(id);if(t)t.scrollIntoView();
+  const id=location.hash.slice(1);const l=LISTS.find(x=>x.id===id);const pgs=document.querySelectorAll('[data-pg]');
+  if(l){pgs.forEach(e=>e.classList.add('off'));$('#listView').hidden=false;show(l);setNav('lists');scrollTo(0,0);return}
+  $('#listView').hidden=true;const p=PG[id]||'home';
+  pgs.forEach(e=>e.classList.toggle('off',e.dataset.pg!==p));
+  document.title=p==='home'?'Room8心寓官方網站':PGT[p]+'｜Room8 心寓';setNav(p);
+  if(id==='more'&&!$('#more').hidden)$('#more').scrollIntoView();else scrollTo(0,0);
 }
 function open(q){const l=find(q);if(!l){show(null,q);return}$('#result').innerHTML='';if(location.hash==='#'+l.id)route();else location.hash=l.id}
 $('#go').onclick=()=>open($('#kw').value);
