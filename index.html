@@ -128,6 +128,8 @@ nav .links a[aria-current=page]{color:#fff453}
 .tile i{font-style:normal;margin-top:auto;font-weight:700;font-size:14px;text-decoration:underline;text-decoration-color:#fff453;text-decoration-thickness:3px;text-underline-offset:3px}
 @media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+.lfilt{display:grid;gap:8px;margin:6px 0 22px}.frow{display:flex;align-items:center;gap:12px}.frow>span{flex:none;width:2.5em;font-size:14px;font-weight:700;color:var(--mute)}.lfilt .filters{margin:0}.lfilt .filters button{min-height:38px;padding:4px 14px}.lfilt .filters button[aria-pressed=true]{background:#2a2a2c;color:#fff;border-color:#2a2a2c}
+.lempty{color:var(--mute);padding:20px 0}
 .lsub{font-size:18px;margin:22px 0 10px}.lsub:first-child{margin-top:0}
 .mbr{display:none}@media(max-width:600px){.mbr{display:inline}}
 .card .ghost2{margin-top:auto;align-self:flex-start;background:var(--soft);color:var(--ink);border:1px solid var(--line);min-height:44px;gap:0}
@@ -291,7 +293,12 @@ footer small{color:#9a9a9a}
 <section class="band" id="more" data-pg="rooms" hidden><div class="wrap">
   <h2>所有刊登物件</h2>
   <p class="lead">點卡片到 591 看照片、地點和完整資訊。</p>
-  <div class="lgrid" id="lgrid"></div>
+  <div class="lfilt" id="lfilt">
+    <div class="frow"><span>地區</span><div class="filters" data-f="city"></div></div>
+    <div class="frow"><span>類型</span><div class="filters" data-f="kind"></div></div>
+    <div class="frow" id="subRow" hidden><span>房型</span><div class="filters" data-f="sub"></div></div>
+  </div>
+  <div id="lgrid"></div>
 </div></section>
 
 <section class="band" id="book" data-pg="book" style="background:var(--soft)"><div class="wrap">
@@ -537,7 +544,17 @@ $('#roomBook').addEventListener('click',()=>{$('#bType').value='商務／辦公�
 const COMPANY=[['公司名稱','唐昕空間設計有限公司'],['統一編號','94167306'],['地址','105 臺北市松山區東勢里南京東路四段 75 號 4 樓之 1'],['不動產經紀人','廖凱恩（114）新北經字第 004875 號'],['不動產營業員','蔡昕諭（112）登字第 446964 號']];
 $('#legal').innerHTML=COMPANY.filter(c=>c[1]).map(c=>'<span>'+esc(c[0])+'：'+esc(c[1])+'</span>').join('');
 $('#toTop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
-if(LISTINGS.length){$('#more').hidden=false;const card=x=>'<a class="lcard" href="'+esc(x.url)+'" target="_blank" rel="noopener"><span class="tag">'+esc(x.tag)+'</span><h3>'+esc(x.title)+'</h3>'+(x.meta?'<span class="meta">'+esc(x.meta)+'</span>':'')+(x.price?'<span class="pr">'+esc(x.price)+'</span>':'')+'<span class="go591" aria-hidden="true">→</span></a>';$('#lgrid').outerHTML='<div id="lgrid">'+[...new Set(LISTINGS.map(x=>x.cat))].map(c=>'<h3 class="lsub">'+esc(c)+'</h3><div class="lgrid">'+LISTINGS.filter(x=>x.cat===c).map(card).join('')+'</div>').join('')+'</div>'}
+if(LISTINGS.length){$('#more').hidden=false;
+ const city=x=>x.meta.slice(0,2),kind=x=>x.tag==='借址登記'?'借址登記':'出租';
+ const F={city:'全部',kind:'全部',sub:'全部'};
+ const uniq=a=>[...new Set(a)];
+ const OPT={city:['全部',...uniq(LISTINGS.map(city))],kind:['全部',...uniq(LISTINGS.map(kind))],sub:['全部',...uniq(LISTINGS.filter(x=>kind(x)==='出租').map(x=>x.tag))]};
+ const card=x=>'<a class="lcard" href="'+esc(x.url)+'" target="_blank" rel="noopener"><span class="tag">'+esc(x.tag)+'</span><h3>'+esc(x.title)+'</h3>'+(x.meta?'<span class="meta">'+esc(x.meta)+'</span>':'')+(x.price?'<span class="pr">'+esc(x.price)+'</span>':'')+'<span class="go591" aria-hidden="true">→</span></a>';
+ const paintF=()=>{document.querySelectorAll('#lfilt .filters').forEach(d=>{const k=d.dataset.f;d.innerHTML=OPT[k].map(o=>'<button type="button" aria-pressed="'+(F[k]===o)+'" data-v="'+esc(o)+'">'+esc(o)+'</button>').join('')});$('#subRow').hidden=F.kind!=='出租'};
+ const paintL=()=>{const L=LISTINGS.filter(x=>(F.city==='全部'||city(x)===F.city)&&(F.kind==='全部'||kind(x)===F.kind)&&(F.kind!=='出租'||F.sub==='全部'||x.tag===F.sub));
+  $('#lgrid').innerHTML=L.length?uniq(L.map(x=>x.cat)).map(c=>'<h3 class="lsub">'+esc(c)+'</h3><div class="lgrid">'+L.filter(x=>x.cat===c).map(card).join('')+'</div>').join(''):'<p class="lempty">目前沒有符合的物件，換個條件看看。</p>'};
+ $('#lfilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentElement.dataset.f;F[k]=b.dataset.v;if(k==='kind')F.sub='全部';paintF();paintL()});
+ paintF();paintL();}
 $('#tel1').textContent=CONTACT.tel1;$('#tel2').textContent=CONTACT.tel2;
 $('#who').innerHTML=Object.values(LINES).map(l=>'<div class="card'+(l.url?'':' soon')+'"><div class="kw">'+esc(l.name)+'</div><h3>'+esc(l.who)+'</h3><p>'+esc(l.desc)+'</p>'+(l.url?'<a class="btn line" href="'+esc(l.url)+'" target="_blank" rel="noopener">加入 LINE</a>':'<span class="btn">即將開放</span>')+'</div>').join('');
 const soc=SOCIAL.filter(s=>s.url||!s.hide).map(s=>s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>':'<span>'+esc(s.name)+' 即將上線</span>').join('');
