@@ -1,6 +1,7 @@
 # Room8 心寓官方網站：給 Claude 的維護說明
 
 正式網址：https://room8houseofficewebsite.vercel.app
+claude.ai 預覽（需同步）：https://claude.ai/artifact/7FmZT1HXaV2HUdwtHq585s
 推到 `main` 後 Vercel 約 1 分鐘自動上線。整個網站只有 `index.html`（加上 photos/ 與圖示），沒有建置步驟。
 
 ## 跟使用者溝通
@@ -34,6 +35,7 @@
 1. `node -e` 解析 `<script>` 確認沒有語法錯誤。
 2. 用 headless Chrome 分別截 375px（手機）與 1280px（電腦）寬度，確認版面；清單頁用 `index.html#id` 開。
 3. commit 訊息寫清楚改了什麼，推到 `main`。
+4. **同步 claude.ai 預覽網站**：使用者要求兩邊同步。推完後，若有 claude-artifacts 工具，用 `publish_files` 把改過的檔案（通常是 `index.html`；有換照片或圖示也一起）發布到 artifact `32a6b49a-4d51-411b-bd7a-357d7c1d7276`（https://claude.ai/artifact/7FmZT1HXaV2HUdwtHq585s），`mode:"patch"`，先 `get_artifact` 取得 `base_version` 與標題，並帶 `shared_live:"public"`、`artifact_title`。沒有該工具時，在回覆裡告訴使用者這次只更新了正式網站。
 
 ## 頁面結構
 單一 `index.html`，用網址 `#` 切換頁面（`route()`）：首頁（`#top` 或空白：搜尋框、照片牆、四個入口）、`#lists` 資訊清單、`#rooms` 空間出租（府中商務中心＋所有刊登物件）、`#book` 預約看房、`#contact` 聯絡我們、`#清單id` 單一清單頁。區塊用 `data-pg` 標記屬於哪一頁。
