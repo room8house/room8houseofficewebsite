@@ -38,7 +38,7 @@ claude.ai 預覽（需同步）：https://claude.ai/artifact/7FmZT1HXaV2HUdwtHq5
 4. **同步 claude.ai 預覽網站**：使用者要求兩邊同步。推完後，若有 claude-artifacts 工具，用 `publish_files` 把改過的檔案（通常是 `index.html`；有換照片或圖示也一起）發布到 artifact `32a6b49a-4d51-411b-bd7a-357d7c1d7276`（https://claude.ai/artifact/7FmZT1HXaV2HUdwtHq585s），`mode:"patch"`，先 `get_artifact` 取得 `base_version` 與標題，並帶 `shared_live:"public"`、`artifact_title`。沒有該工具時，在回覆裡告訴使用者這次只更新了正式網站。
 
 ## 頁面結構
-單一 `index.html`，用網址 `#` 切換頁面（`route()`）：首頁（`#top` 或空白：搜尋框、照片牆、四個入口）、`#lists` 資訊清單、`#rooms` 空間出租（府中商務中心＋所有刊登物件）、`#book` 預約看房、`#contact` 聯絡我們、`#清單id` 單一清單頁。區塊用 `data-pg` 標記屬於哪一頁。
+單一 `index.html`，用網址 `#` 切換頁面（`route()`）：首頁（`#top` 或空白：搜尋框、照片牆）、`#lists` 資訊清單、`#rooms` 空間出租（府中商務中心＋所有刊登物件）、`#book` 預約看房、`#contact` 聯絡我們、`#清單id` 單一清單頁。區塊用 `data-pg` 標記屬於哪一頁。
 
 ## 591 物件（`LISTINGS`）
 「空間出租」頁的「所有刊登物件」。一筆一張卡片，依 `cat`（住宅／辦公／商用）分組：

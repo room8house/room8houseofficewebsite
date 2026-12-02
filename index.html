@@ -250,10 +250,6 @@ footer small{color:#9a9a9a}
   </div>
 </div></header>
 
-<section class="band hometiles" id="home" data-pg="home"><div class="wrap">
-  <div class="tiles" id="tiles"></div>
-</div></section>
-
 <section class="band" id="lists" data-pg="lists"><div class="wrap">
   <h2>影片提到的資訊清單</h2>
   <p class="lead">點清單就能打開完整內容，也可以在首頁輸入影片裡的關鍵字。</p>
@@ -592,7 +588,6 @@ function show(l,q){
 }
 const PG={lists:'lists',rooms:'rooms',more:'rooms',book:'book',contact:'contact'};
 const PGT={lists:'資訊清單',rooms:'空間出租',book:'預約看房',contact:'聯絡我們'};
-$('#tiles').innerHTML=[['#lists','資訊清單',LISTS.length+' 份影片提到的清單','看清單'],['#rooms','空間出租',(LISTINGS.length||'')+(LISTINGS.length?' 個物件・住宅與辦公室':'住宅與辦公室'),'看物件'],['#book','預約看房','填好資料，一鍵貼到 LINE','去預約'],['#contact','聯絡我們','房客、商辦、房東專屬 LINE','找窗口']].map(t=>'<a class="tile" href="'+t[0]+'"><b>'+t[1]+'</b><span>'+esc(t[2])+'</span><i>'+t[3]+' →</i></a>').join('');
 const setNav=p=>document.querySelectorAll('nav .links a').forEach(a=>{if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
 function route(){
   const id=location.hash.slice(1);const l=LISTS.find(x=>x.id===id);const pgs=document.querySelectorAll('[data-pg]');
