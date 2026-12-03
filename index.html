@@ -200,7 +200,7 @@ form.book label.ck{display:inline-flex;align-items:center;gap:8px;font-weight:50
 .rules span::before{content:"・"}
 @media(max-width:600px){.rules{display:grid;grid-template-columns:auto auto;column-gap:14px;row-gap:4px;align-items:start}.rules b{grid-row:1/span 2}.rules span{grid-column:2;font-size:14px;padding-left:1em;text-indent:-1em}}
 #bookForm .bad:not(fieldset){border-color:#d93025!important;box-shadow:0 0 0 1px #d93025,0 0 6px 1px rgba(217,48,37,.2)}#bookForm .bad:not(fieldset):focus,#bookForm .bad:not(fieldset):focus-visible{outline:2px solid #d93025;outline-offset:0;box-shadow:0 0 8px 2px rgba(217,48,37,.22)}
-#timeBox.bad{border:0!important}#timeBox.bad legend{color:#b3261e;background:linear-gradient(transparent 55%,rgba(217,48,37,.3) 55%);border-radius:3px;width:auto;padding:0 3px}
+#timeBox.bad{border:0!important}#timeBox.bad legend{color:#b3261e;font-size:19px}#timeBox.bad legend span{background:linear-gradient(transparent 55%,rgba(217,48,37,.3) 55%);border-radius:3px;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .warn{white-space:pre-line;color:#b3261e;font-weight:700;margin:0}
 [hidden]{display:none!important}
 .quick{display:flex;flex-wrap:wrap;gap:10px}
@@ -344,7 +344,7 @@ footer small{color:#9a9a9a}
       <label><span class="req" data-t="lb_budget">11. 每月預算</span><input id="bBudget" inputmode="numeric" placeholder="例如：8,000–10,000" data-tp="ph_budget"></label>
       <fieldset class="full"><legend data-t="lb_needs">12. 其他需求</legend><label class="ck"><input type="checkbox" value="報稅" class="bNeed"><span data-t="need_tax">報稅</span></label><label class="ck"><input type="checkbox" value="租補" class="bNeed"><span data-t="need_sub">租補</span></label><label class="ck"><input type="checkbox" value="入戶籍" class="bNeed"><span data-t="need_reg">入戶籍</span></label></fieldset>
     </div>
-    <fieldset class="full" id="timeBox"><legend class="req" data-t="lb_times">方便看房時段（可複選）</legend>
+    <fieldset class="full" id="timeBox"><legend class="req"><span data-t="lb_times">方便看房時段（可複選）</span></legend>
       <div class="quick" id="quick"><button type="button" class="tg" data-q="平日皆可" aria-pressed="false"><span data-t="q_wd">平日皆可</span></button><button type="button" class="tg" data-q="週末皆可" aria-pressed="false"><span data-t="q_we">週末皆可</span></button></div>
       <p class="tip" data-t="tip_days">或指定日期，點「上午」「下午」選時段，兩個都可以選：</p>
       <div class="days" id="days"></div>
