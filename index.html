@@ -195,7 +195,9 @@ form.book label.ck{display:inline-flex;align-items:center;gap:8px;font-weight:50
 .rules{display:flex;width:fit-content;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#fff453;color:#2a2a2c;border-radius:12px;padding:12px 16px;margin-bottom:22px;max-width:760px}
 .rules span::before{content:"・"}
 @media(max-width:600px){.rules{display:grid;grid-template-columns:auto auto;column-gap:14px;row-gap:4px;align-items:start}.rules b{grid-row:1/span 2}.rules span{grid-column:2;font-size:14px;padding-left:1em;text-indent:-1em}}
-.warn{color:#b3261e;font-weight:700;margin:0}
+#bookForm .bad{border-color:#d93025!important;box-shadow:0 0 0 3px rgba(217,48,37,.18)}
+#timeBox.bad{outline:2px solid #d93025;outline-offset:6px;border-radius:10px}
+.warn{white-space:pre-line;color:#b3261e;font-weight:700;margin:0}
 [hidden]{display:none!important}
 .quick{display:flex;flex-wrap:wrap;gap:10px}
 .tg{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:700;min-height:44px}
@@ -419,7 +421,7 @@ const VOCAB={ /* 選單、標籤、分組：中文 → [英文, 越南文] */
 '住宅房客':['Residential','Thuê nhà ở'],'我想租屋':["I'm looking for a home",'Tôi muốn thuê nhà'],'找住宅、看房問題都可以問。':['Ask about homes and viewings.','Hỏi về nhà ở và lịch xem phòng.'],
 '商辦房客':['Office','Văn phòng'],'我想租工作室／辦公室':['I want an office or studio','Tôi muốn thuê văn phòng'],'商務空間、辦公室租賃諮詢。':['Business space and office rentals.','Tư vấn thuê văn phòng, không gian kinh doanh.'],
 '房東專線':['Landlords','Chủ nhà'],'我是房東':["I'm a landlord",'Tôi là chủ nhà'],'委託出租、代租代管、房屋買賣諮詢。':['Leasing, property management and sales.','Cho thuê, quản lý và mua bán nhà.'],
-'公司名稱':['Company','Tên công ty'],'姓名':['Name','Họ tên'],'職業':['Occupation','Nghề nghiệp'],'年齡':['Age','Tuổi'],'是否抽菸':['Smoker','Hút thuốc'],'是否養寵物':['Pets','Thú cưng'],'入住人數':['Occupants','Số người ở'],'預計入住日':['Move-in date','Ngày dọn vào'],'預計租期':['Lease term','Thời hạn thuê'],'預算':['Budget','Ngân sách'],'從事行業':['Industry','Ngành nghề'],'租借內容':['Rental type','Loại thuê'],'委託方式':['Service','Hình thức'],'統一編號':['Tax ID','Mã số thuế'],'地址':['Address','Địa chỉ'],'不動產經紀人':['Licensed broker','Môi giới bất động sản'],'不動產營業員':['Real estate agent','Nhân viên bất động sản']};
+'公司名稱':['Company','Tên công ty'],'電話':['Phone','Số điện thoại'],'姓名':['Name','Họ tên'],'職業':['Occupation','Nghề nghiệp'],'年齡':['Age','Tuổi'],'是否抽菸':['Smoker','Hút thuốc'],'是否養寵物':['Pets','Thú cưng'],'入住人數':['Occupants','Số người ở'],'預計入住日':['Move-in date','Ngày dọn vào'],'預計租期':['Lease term','Thời hạn thuê'],'預算':['Budget','Ngân sách'],'從事行業':['Industry','Ngành nghề'],'租借內容':['Rental type','Loại thuê'],'委託方式':['Service','Hình thức'],'統一編號':['Tax ID','Mã số thuế'],'地址':['Address','Địa chỉ'],'不動產經紀人':['Licensed broker','Môi giới bất động sản'],'不動產營業員':['Real estate agent','Nhân viên bất động sản']};
 const LTR={ /* 物件名稱與地點：591 編號 → [英文名稱, 越南文名稱, 英文地點, 越南文地點] */
 '17973302':['Furnished co-living room near Kunyang MRT','Phòng ở ghép đủ nội thất gần ga Kunyang','Nangang, Taipei · Zhongxiao E. Rd. Sec. 6 · 5.5 ping','Nangang, Đài Bắc · đường Zhongxiao Đông đoạn 6 · 5,5 ping'],
 '21741575':['Room in elevator building near Cathay Hospital','Phòng tòa nhà có thang máy gần BV Cathay','Xizhi, New Taipei · Jiancheng Rd. · 5 ping','Xizhi, Tân Bắc · đường Jiancheng · 5 ping'],
@@ -708,7 +710,7 @@ const pad=n=>String(n).padStart(2,'0');
 const DAYS=[...Array(10)].map((_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i+1);return{iso:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),lab:(d.getMonth()+1)+'/'+d.getDate(),wd:WD[d.getDay()],di:d.getDay(),we:d.getDay()%6===0}});
 $('#days').innerHTML=DAYS.map(d=>'<div class="day'+(d.we?' we':'')+'"><b>'+d.lab+' <small data-t="wd'+d.di+'">('+d.wd+')</small></b><div class="ap"><button type="button" class="tg" data-d="'+d.iso+'" data-p="上午" aria-pressed="false"><span data-t="am">上午</span></button><button type="button" class="tg" data-d="'+d.iso+'" data-p="下午" aria-pressed="false"><span data-t="pm">下午</span></button></div></div>').join('');
 const saveT=()=>{try{const d=JSON.parse(localStorage.getItem('r8book')||'{}');d.slots=[...document.querySelectorAll('#timeBox .tg[aria-pressed=true]')].map(b=>b.dataset.q||b.dataset.d+'|'+b.dataset.p);localStorage.setItem('r8book',JSON.stringify(d))}catch(e){}};
-$('#timeBox').addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');saveT()});
+$('#timeBox').addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b)return;$('#timeBox').classList.remove('bad');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');saveT()});
 const timeText=()=>{
   const q=[...document.querySelectorAll('#quick .tg[aria-pressed=true]')].map(b=>b.dataset.q);
   const ds=DAYS.map(d=>{const ps=[...document.querySelectorAll('#days .tg[data-d="'+d.iso+'"][aria-pressed=true]')].map(b=>b.dataset.p);return ps.length?d.lab+'('+d.wd+')'+(ps.length===2?'':ps[0]):''}).filter(Boolean);
@@ -722,15 +724,26 @@ if(!$('#bType').value)$('#bType').selectedIndex=0;
 syncForm();
 ['bType','bPet','bPpl','oType','bFrom'].forEach(id=>$('#'+id).addEventListener('input',syncForm));
 const needs=()=>[...document.querySelectorAll('.bNeed:checked')].map(c=>c.value);
-$('#bookForm').addEventListener('input',()=>{try{const d=Object.fromEntries(fields.map(f=>[f,$('#'+f).value]));d.needs=needs();try{d.slots=JSON.parse(localStorage.getItem('r8book')||'{}').slots||[]}catch(e){}localStorage.setItem('r8book',JSON.stringify(d))}catch(e){}});
+$('#bookForm').addEventListener('input',e=>{e.target.classList&&e.target.classList.remove('bad');if(e.target.id==='bType')document.querySelectorAll('#bookForm .bad').forEach(x=>x.classList.remove('bad'));try{const d=Object.fromEntries(fields.map(f=>[f,$('#'+f).value]));d.needs=needs();try{d.slots=JSON.parse(localStorage.getItem('r8book')||'{}').slots||[]}catch(e){}localStorage.setItem('r8book',JSON.stringify(d))}catch(e){}});
 $('#bookForm').addEventListener('submit',e=>{
   e.preventDefault();
   const v=f=>$('#'+f).value.trim();
   const warn=m=>{$('#bWarn').textContent=m;$('#bWarn').hidden=false;$('#bookOut').innerHTML=''};
-  if(!v('bName')){warn(T('fill','還沒填：')+V('姓名'));$('#bName').focus();return}
-  if(v('bTel').replace(/\D/g,'').length!==10){warn(T('tel_bad','電話請填 10 碼數字，例如 0912345678。'));$('#bTel').focus();return}
-  if(isRent()&&v('bAge')&&+v('bAge')<18){warn(T('age_bad','需年滿 18 歲才能預約看房。'));$('#bAge').focus();return}
-  if(!timeText()){warn(T('time_bad','請選擇方便看房時段：平日、週末或指定日期都可以。'));$('#timeBox').scrollIntoView({block:'center'});return}
+  document.querySelectorAll('#bookForm .bad').forEach(x=>x.classList.remove('bad'));
+  const bad=[],missing=[],notes=[];
+  const need=(id,lab)=>{if(!v(id)){bad.push(id);missing.push(lab)}};
+  need('bName','姓名');
+  if(!v('bTel'))need('bTel','電話');else if(v('bTel').replace(/\D/g,'').length!==10){bad.push('bTel');notes.push(T('tel_bad','電話請填 10 碼數字，例如 0912345678。'))}
+  if(isOffice()){need('oCo','從事行業');need('oType','租借內容')}
+  else if(isRent()){[['bJob','職業'],['bAge','年齡'],['bSmoke','是否抽菸'],['bPet','是否養寵物'],['bPpl','入住人數'],['bDate','預計入住日'],['bTerm','預計租期'],['bBudget','預算']].forEach(([f,l])=>need(f,l));
+    if(v('bAge')&&+v('bAge')<18){bad.push('bAge');notes.push(T('age_bad','需年滿 18 歲才能預約看房。'))}}
+  else need('lType','委託方式');
+  if(!timeText()){bad.push('timeBox');notes.push(T('time_bad','請選擇方便看房時段：平日、週末或指定日期都可以。'))}
+  if(bad.length){
+    bad.forEach(id=>$('#'+id).classList.add('bad'));
+    warn([missing.length?T('fill','還沒填：')+missing.map(V).join(LANG==='zh'?'、':', ')+(isRent()?T('fill_more','（完整回答能更快媒合房東）'):''):''].concat(notes).filter(Boolean).join('\n'));
+    const f=$('#'+bad[0]);if(f.id==='timeBox')f.scrollIntoView({block:'center'});else f.focus();
+    return}
   const from=LANG==='zh'?'':(v('bFrom')==='其他'?v('bFromOther'):v('bFrom'));
   const fromLine=from?'\n來自：'+from:'';
   let msg;
