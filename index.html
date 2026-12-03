@@ -120,6 +120,14 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .lcard .go591{position:absolute;right:16px;bottom:20px;font-size:22px;font-weight:700;line-height:1;color:var(--mute)}.lcard:hover .go591{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.lcard{transition:none}.lcard:hover{transform:none}}
 .off{display:none!important}
+.price small{white-space:normal}html[lang=vi] .frow>span{width:4.6em}html[lang=en] .frow>span{width:3em}
+.lang{display:flex;gap:2px;margin-left:14px;background:#3a3a3c;border-radius:99px;padding:3px}
+.lang button{background:none;color:#ddd;border:0;min-height:30px;padding:2px 10px;font-size:13px;font-weight:700;border-radius:99px}
+.lang button[aria-pressed=true]{background:#fff453;color:#2a2a2c}
+.zhonly{display:none;margin:10px 0 0;font-size:14px;color:#5c5c5c;background:#f2efe2;border-radius:8px;padding:6px 12px}
+html:not([lang=zh-Hant]) .zhonly{display:block}
+.formnote{margin:0;font-size:14px;color:var(--mute)}
+@media(max-width:600px){nav .wrap{row-gap:6px}.lang{order:1;margin-left:auto}nav .links{order:2;flex-basis:100%}}
 nav .links a[aria-current=page]{color:#fff453}
 .hometiles{padding-top:clamp(24px,3vw,44px)}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -150,7 +158,7 @@ nav .links a[aria-current=page]{color:#fff453}
 .filters button[aria-pressed=true]{background:#fff453;color:#2a2a2c;border-color:#2a2a2c}
 .listing{background:var(--sky)}
 .lst{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px 24px;align-items:start}
-.price{font-size:clamp(34px,5vw,48px);font-weight:900;white-space:nowrap}
+.price{font-size:clamp(34px,5vw,48px);font-weight:900}
 .price small{font-size:16px;font-weight:500;color:var(--mute)}
 table{border-collapse:collapse;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
 td,th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
@@ -223,131 +231,134 @@ footer small{color:#9a9a9a}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="回到首頁"><img src="logo-h.png" alt="Room8 Dream House 心寓" width="160" height="48"></a>
-  <div class="links"><a href="#lists">資訊清單</a><a href="#rooms">空間出租</a><a href="#book">預約看房</a><a href="#contact">聯絡我們</a></div>
+  <div class="links"><a href="#lists" data-t="nav_lists">資訊清單</a><a href="#rooms" data-t="nav_rooms">空間出租</a><a href="#book" data-t="nav_book">預約看房</a><a href="#contact" data-t="nav_contact">聯絡我們</a></div>
+  <div class="lang" role="group" aria-label="語言 Language"><button type="button" data-lang="zh">中</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button></div>
 </div></nav>
 
 <section class="band lv" id="listView" hidden><div class="paper">
-  <a class="back" href="#lists">← 回到所有清單</a>
+  <a class="back" href="#lists" data-t="back_lists">← 回到所有清單</a>
+  <p class="zhonly" data-t="zh_only"></p>
   <div id="listBody"></div>
-  <p style="margin-top:28px"><a class="back" href="#" id="toTop">↑ 回到最上面</a>　<a class="back" href="#book">預約看房</a>　<a class="back" id="ownerCta2" target="_blank" rel="noopener" href="#contact">委託我們</a></p>
+  <p style="margin-top:28px"><a class="back" href="#" id="toTop" data-t="to_top">↑ 回到最上面</a>　<a class="back" href="#book" data-t="nav_book">預約看房</a>　<a class="back" id="ownerCta2" target="_blank" rel="noopener" href="#contact" data-t="list_with_us">委託我們</a></p>
 </div></section>
 <header class="hero band" id="top" data-pg="home"><div class="wrap">
   <div>
-    <h1>看完影片，<br>輸入留言關鍵字領清單</h1>
+    <h1 data-t="hero_h1">看完影片，<br>輸入留言關鍵字領清單</h1>
     
     <div class="lookup" style="margin-top:22px">
       
-      <div class="row" style="margin-top:0"><span class="kwbox"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="kw" type="search" aria-label="搜尋影片裡說的關鍵字" placeholder="搜尋關鍵字" autocomplete="off" enterkeyhint="search"></span><button id="go">打開清單</button></div>
+      <div class="row" style="margin-top:0"><span class="kwbox"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="kw" type="search" aria-label="搜尋影片裡說的關鍵字" placeholder="搜尋關鍵字" data-tp="kw_ph" autocomplete="off" enterkeyhint="search"></span><button id="go" data-t="go">打開清單</button></div>
       <div class="chips" id="chips"></div>
       <div id="result" aria-live="polite"></div>
           </div>
   </div>
   <div class="showcase">
-    <div class="gwrap"><div class="gallery" id="gallery" aria-label="Room8 改造後的客房實拍照片"></div><div class="badge">改造後・客房實拍</div></div>
+    <div class="gwrap"><div class="gallery" id="gallery" aria-label="Room8 改造後的客房實拍照片"></div><div class="badge" data-t="badge">改造後・客房實拍</div></div>
     <div class="sc-cta">
-      <a href="#book"><small>我是房客</small>想住這樣的房間？<span class="go">預約看房 →</span></a>
-      <a id="ownerCta" target="_blank" rel="noopener" href="#contact"><small>我是房東</small>想讓房子也變身？<span class="go">委託我們 →</span></a>
+      <a href="#book"><small data-t="i_tenant">我是房客</small><span data-t="cta_tenant">想住這樣的房間？</span><span class="go" data-t="cta_tenant_go">預約看房 →</span></a>
+      <a id="ownerCta" target="_blank" rel="noopener" href="#contact"><small data-t="i_landlord">我是房東</small><span data-t="cta_landlord">想讓房子也變身？</span><span class="go" data-t="cta_landlord_go">委託我們 →</span></a>
     </div>
   </div>
 </div></header>
 
 <section class="band" id="lists" data-pg="lists"><div class="wrap">
-  <h2>影片提到的資訊清單</h2>
-  <p class="lead">點清單就能打開完整內容，也可以在首頁輸入影片裡的關鍵字。</p>
+  <h2 data-t="lists_h2">影片提到的資訊清單</h2>
+  <p class="lead" data-t="lists_lead">點清單就能打開完整內容，也可以在首頁輸入影片裡的關鍵字。</p>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
 </div></section>
 
 <section class="band listing" id="rooms" data-pg="rooms"><div class="wrap">
-  <h2>府中商務中心｜板橋共享辦公室出租</h2>
-  <p class="lead">全新裝潢的 1～10 人獨立辦公室，可辦工商登記、配合帳務、法律諮詢。<br>新北市板橋區四川路一段，府中捷運站步行約 10 分鐘。</p>
+  <h2 data-t="rooms_h2">府中商務中心｜板橋共享辦公室出租</h2>
+  <p class="lead" data-t="rooms_lead">全新裝潢的 1～10 人獨立辦公室，可辦工商登記、配合帳務、法律諮詢。<br>新北市板橋區四川路一段，府中捷運站步行約 10 分鐘。</p>
   <div class="lst">
     <div>
-      <div class="price">$8,900<small> / 月起（獨立辦公室）</small></div>
+      <div class="price">$8,900<small data-t="rooms_price"> / 月起（獨立辦公室）</small></div>
       <ul class="feat fold" id="feat">
-        <li>租金含水電、管理費、高速網路</li><li>人體工學辦公桌椅</li><li>獨立冷氣、電子門禁</li>
-        <li>20 人會議室（每月可預約 10 小時）</li><li>3 人錄音室（時租優惠）</li><li>洽談區、信箱服務</li><li>24 小時監控</li>
-        <li>中華電信寬頻、全區 WiFi</li><li>冰箱、微波爐、RO 飲水機</li><li>專人清潔、垃圾清運</li>
+        <li data-t="feat1">租金含水電、管理費、高速網路</li><li data-t="feat2">人體工學辦公桌椅</li><li data-t="feat3">獨立冷氣、電子門禁</li>
+        <li data-t="feat4">20 人會議室（每月可預約 10 小時）</li><li data-t="feat5">3 人錄音室（時租優惠）</li><li data-t="feat6">洽談區、信箱服務</li><li data-t="feat7">24 小時監控</li>
+        <li data-t="feat8">中華電信寬頻、全區 WiFi</li><li data-t="feat9">冰箱、微波爐、RO 飲水機</li><li data-t="feat10">專人清潔、垃圾清運</li>
       </ul>
       <button type="button" class="more" id="featMore" aria-expanded="false" aria-controls="feat">顯示更多</button>
     </div>
     <div>
       <table>
-        <thead><tr><th>方案</th><th style="text-align:right">月租</th></tr></thead>
+        <thead><tr><th data-t="th_plan">方案</th><th style="text-align:right" data-t="th_rent">月租</th></tr></thead>
         <tbody>
-          <tr><td>擴張室 A03</td><td class="n">$11,900</td></tr>
-          <tr><td>成長室 A05</td><td class="n">$9,900</td></tr>
-          <tr><td>起步室 A06・5 坪</td><td class="n">$8,900</td></tr>
-          <tr><td>虛擬辦公室（借址登記）<br><small>限時優惠</small></td><td class="n">$1,700</td></tr>
+          <tr><td data-t="room_a03">擴張室 A03</td><td class="n">$11,900</td></tr>
+          <tr><td data-t="room_a05">成長室 A05</td><td class="n">$9,900</td></tr>
+          <tr><td data-t="room_a06">起步室 A06・5 坪</td><td class="n">$8,900</td></tr>
+          <tr><td data-t="room_virtual">虛擬辦公室（借址登記）<br><small>限時優惠</small></td><td class="n">$1,700</td></tr>
         </tbody>
       </table>
-      <p class="note">押金兩個月，最短租期一年，可隨時預約看房。帶看免費，成交收取服務費。資料整理自 591 刊登（R21899331），價格與空位以實際洽詢為準。</p>
-      <p class="pair"><a class="btn" style="background:#2a2a2c;color:#fff453" href="#book" id="roomBook">預約參觀</a><a class="btn ghost" href="https://business.591.com.tw/rent/21899331" target="_blank" rel="noopener">在 591 看完整物件</a></p>
+      <p class="note" data-t="rooms_note">押金兩個月，最短租期一年，可隨時預約看房。帶看免費，成交收取服務費。資料整理自 591 刊登（R21899331），價格與空位以實際洽詢為準。</p>
+      <p class="pair"><a class="btn" style="background:#2a2a2c;color:#fff453" href="#book" id="roomBook" data-t="book_visit">預約參觀</a><a class="btn ghost" href="https://business.591.com.tw/rent/21899331" target="_blank" rel="noopener" data-t="full591">在 591 看完整物件</a></p>
     </div>
   </div>
 </div></section>
 
 <section class="band" id="more" data-pg="rooms" hidden><div class="wrap">
-  <h2>所有刊登物件</h2>
-  <p class="lead">點卡片到 591 看照片、地點和完整資訊。</p>
+  <h2 data-t="more_h2">所有刊登物件</h2>
+  <p class="lead" data-t="more_lead">點卡片到 591 看照片、地點和完整資訊。</p>
   <div class="lfilt" id="lfilt">
-    <div class="frow"><span>地區</span><div class="filters" data-f="city"></div></div>
-    <div class="frow"><span>類型</span><div class="filters" data-f="kind"></div></div>
+    <div class="frow"><span data-t="f_city">地區</span><div class="filters" data-f="city"></div></div>
+    <div class="frow"><span data-t="f_kind">類型</span><div class="filters" data-f="kind"></div></div>
     <div class="frow" id="subRow" hidden><span>房型</span><div class="filters" data-f="sub"></div></div>
   </div>
   <div id="lgrid"></div>
 </div></section>
 
 <section class="band" id="book" data-pg="book" style="background:var(--soft)"><div class="wrap">
-  <h2>預約看房／參觀工作室</h2>
-  <p class="callout">一次填好我們需要的資料，按<mark>「產生預約訊息」</mark>複製貼到 LINE，我們幫你安排。</p>
-  <div class="rules"><b>入住提醒</b><span>屋內禁菸、禁八大行業</span><span>帶看免服務費，成交收取服務費</span></div>
+  <h2 data-t="book_h2">預約看房／參觀工作室</h2>
+  <p class="callout" data-t="book_callout">一次填好我們需要的資料，按<mark>「產生預約訊息」</mark>複製貼到 LINE，我們幫你安排。</p>
+  <div class="rules"><b data-t="rules_h">入住提醒</b><span data-t="rule1">屋內禁菸、禁八大行業</span><span data-t="rule2">帶看免服務費，成交收取服務費</span></div>
   <form class="book" id="bookForm">
-    <label class="full">想看的空間<select id="bType"><option>住宅租屋</option><option>商務／辦公空間</option><option>房東委託出租／代管</option></select></label>
+    <p class="full formnote">請用中文或英文填寫。Please fill in Chinese or English.</p>
+    <label class="full">想看的空間 Space type<select id="bType"><option value="住宅租屋">住宅租屋 Residential rental</option><option value="商務／辦公空間">商務／辦公空間 Office space</option><option value="房東委託出租／代管">房東委託出租／代管 Landlord services</option></select></label>
     <div class="full sub" id="officeBox" hidden>
-      <label>1. 從事行業<input id="oCo" placeholder="設計、電商、顧問…"></label>
-      <label>2. 租借內容<select id="oType"><option value="">請選擇</option><option>承租辦公室</option><option>承租辦公室（借址登記）</option></select></label>
+      <label>1. 從事行業 Industry<input id="oCo" placeholder="設計、電商… Design, e-commerce…"></label>
+      <label>2. 租借內容 Rental type<select id="oType"><option value="">請選擇 Select</option><option value="承租辦公室">承租辦公室 Office</option><option value="承租辦公室（借址登記）">承租辦公室（借址登記）Registered address</option></select></label>
     </div>
-    <label class="full" id="landBox" hidden><span>1. 委託方式</span><select id="lType"><option value="">請選擇</option><option>包租（由我們承租後轉租，每月固定收租）</option><option>代管（協助出租並負責日常管理）</option><option>代租（協助找到房客、完成簽約）</option><option>還不確定，想先了解</option></select></label>
-    <label><span id="lName">1. 姓名</span><input id="bName" required placeholder="王小明" autocomplete="name"></label>
-    <label><span id="lTel">2. 電話</span><input id="bTel" required type="tel" inputmode="tel" placeholder="0912-345-678" autocomplete="tel"></label>
+    <label class="full" id="landBox" hidden><span>1. 委託方式 Service</span><select id="lType"><option value="">請選擇 Select</option><option value="包租（由我們承租後轉租，每月固定收租）">包租（由我們承租後轉租，每月固定收租） Master lease</option><option value="代管（協助出租並負責日常管理）">代管（協助出租並負責日常管理） Property management</option><option value="代租（協助找到房客、完成簽約）">代租（協助找到房客、完成簽約） Tenant finding</option><option value="還不確定，想先了解">還不確定，想先了解 Not sure yet</option></select></label>
+    <label><span id="lName">1. 姓名 Name</span><input id="bName" required placeholder="王小明" autocomplete="name"></label>
+    <label><span id="lTel">2. 電話 Phone</span><input id="bTel" required type="tel" inputmode="tel" placeholder="0912-345-678" autocomplete="tel"></label>
     <div class="full sub" id="tenantBox">
-      <label>3. 職業<input id="bJob" placeholder="上班族／學生"></label>
-      <label>4. 年齡<input id="bAge" type="number" inputmode="numeric" min="16" max="99" placeholder="28"></label>
-      <label>5. 是否抽菸<select id="bSmoke"><option value="">請選擇</option><option>否</option><option>是</option></select></label>
-      <label>6. 是否養寵物<select id="bPet"><option value="">請選擇</option><option>否</option><option>有</option></select></label>
-      <label class="full" id="petWrap" hidden>寵物種類與數量<input id="bPetNote" placeholder="例如：貓 1 隻"></label>
-      <label>7. 入住人數<input id="bPpl" type="number" inputmode="numeric" min="1" max="10" placeholder="1"></label>
-      <label>8. 預計入住日<input id="bDate" type="date"></label>
-      <label id="relWrap" class="full" hidden>9. 與同住人的關係<input id="bRel" placeholder="伴侶／家人／朋友"></label>
-      <label>10. 預計租期<select id="bTerm"><option value="">請選擇</option><option>半年</option><option>一年</option><option>兩年</option><option>兩年以上</option></select></label>
-      <label>11. 每月預算<input id="bBudget" inputmode="numeric" placeholder="例如：8,000–10,000"></label>
-      <fieldset class="full"><legend>12. 其他需求</legend><label class="ck"><input type="checkbox" value="報稅" class="bNeed">報稅</label><label class="ck"><input type="checkbox" value="租補" class="bNeed">租補</label><label class="ck"><input type="checkbox" value="入戶籍" class="bNeed">入戶籍</label></fieldset>
+      <label>3. 職業 Occupation<input id="bJob" placeholder="上班族 Office worker"></label>
+      <label>4. 年齡 Age<input id="bAge" type="number" inputmode="numeric" min="16" max="99" placeholder="28"></label>
+      <label>5. 是否抽菸 Smoker?<select id="bSmoke"><option value="">請選擇 Select</option><option value="否">否 No</option><option value="是">是 Yes</option></select></label>
+      <label>6. 是否養寵物 Pets?<select id="bPet"><option value="">請選擇 Select</option><option value="否">否 No</option><option value="有">有 Yes</option></select></label>
+      <label class="full" id="petWrap" hidden>寵物種類與數量 Pet type &amp; number<input id="bPetNote" placeholder="例如：貓 1 隻 e.g. 1 cat"></label>
+      <label>7. 入住人數 Occupants<input id="bPpl" type="number" inputmode="numeric" min="1" max="10" placeholder="1"></label>
+      <label>8. 預計入住日 Move-in date<input id="bDate" type="date"></label>
+      <label id="relWrap" class="full" hidden>9. 與同住人的關係 Relationship<input id="bRel" placeholder="伴侶／家人 Partner / family"></label>
+      <label>10. 預計租期 Lease term<select id="bTerm"><option value="">請選擇 Select</option><option value="半年">半年 6 months</option><option value="一年">一年 1 year</option><option value="兩年">兩年 2 years</option><option value="兩年以上">兩年以上 2+ years</option></select></label>
+      <label>11. 每月預算 Monthly budget<input id="bBudget" inputmode="numeric" placeholder="8,000–10,000"></label>
+      <fieldset class="full"><legend>12. 其他需求 Other needs</legend><label class="ck"><input type="checkbox" value="報稅" class="bNeed">報稅 Tax filing</label><label class="ck"><input type="checkbox" value="租補" class="bNeed">租補 Rent subsidy</label><label class="ck"><input type="checkbox" value="入戶籍" class="bNeed">入戶籍 Household registration</label></fieldset>
     </div>
-    <fieldset class="full" id="timeBox"><legend>方便看房時段（可複選）</legend>
-      <div class="quick" id="quick"><button type="button" class="tg" data-q="平日皆可" aria-pressed="false">平日皆可</button><button type="button" class="tg" data-q="週末皆可" aria-pressed="false">週末皆可</button></div>
-      <p class="tip">或指定日期，點「上午」「下午」選時段，兩個都可以選：</p>
+    <fieldset class="full" id="timeBox"><legend>方便看房時段（可複選）Available times</legend>
+      <div class="quick" id="quick"><button type="button" class="tg" data-q="平日皆可" aria-pressed="false">平日皆可 Weekdays</button><button type="button" class="tg" data-q="週末皆可" aria-pressed="false">週末皆可 Weekends</button></div>
+      <p class="tip">或指定日期，點「上午」「下午」選時段 Or pick dates (AM / PM):</p>
       <div class="days" id="days"></div>
     </fieldset>
-    <label class="full">其他補充<input id="bNote" placeholder="看哪支影片來的、想問的事"></label>
+    <label class="full">其他補充 Notes<input id="bNote" placeholder="看哪支影片來的 Which video brought you here"></label>
     <p class="full warn" id="bWarn" hidden></p>
-    <div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit">產生預約訊息</button><a class="btn line" id="lineBtn2" href="#" target="_blank" rel="noopener">開啟 LINE</a></div>
+    <div class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button type="submit">產生預約訊息 Generate message</button><a class="btn line" id="lineBtn2" href="#" target="_blank" rel="noopener">開啟 LINE Open LINE</a></div>
     <div id="bookOut"></div>
   </form>
 </div></section>
 
 <section class="band" id="contact" data-pg="contact"><div class="wrap">
-  <h2>找對的窗口，回覆更快</h2>
-  <p class="lead">依你的身份加對應的 LINE 官方帳號，由負責的專人回覆。</p>
+  <h2 data-t="contact_h2">找對的窗口，回覆更快</h2>
+  <p class="lead" data-t="contact_lead">依你的身份加對應的 LINE 官方帳號，由負責的專人回覆。</p>
   <div class="who" id="who"></div>
-  <h3 style="margin:34px 0 12px">追蹤我們，新影片、新資訊、新房源第一時間看到</h3>
+  <h3 style="margin:34px 0 12px" data-t="follow">追蹤我們，新影片、新資訊、新房源第一時間看到</h3>
   <div class="socials" id="socials"></div>
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <div><img src="logo-h.png" alt="Room8 Dream House" width="220" height="65" style="display:block;margin-bottom:8px;height:auto;max-width:100%"><small>工作室・商務空間・租售服務</small></div>
-  <div><span class="nw">林小姐 <span id="tel1"></span></span>　<span class="nw">徐先生 <span id="tel2"></span></span><div class="socials mini" id="socials2"></div></div>
-  <small style="flex-basis:100%">資訊清單為一般性整理，法規與補助以政府最新公告為準。</small>
+  <div><img src="logo-h.png" alt="Room8 Dream House" width="220" height="65" style="display:block;margin-bottom:8px;height:auto;max-width:100%"><small data-t="tagline">工作室・商務空間・租售服務</small></div>
+  <div><span class="nw"><span data-t="ms_lin">林小姐</span> <span id="tel1"></span></span>　<span class="nw"><span data-t="mr_xu">徐先生</span> <span id="tel2"></span></span><div class="socials mini" id="socials2"></div></div>
+  <small style="flex-basis:100%" data-t="disclaimer">資訊清單為一般性整理，法規與補助以政府最新公告為準。</small>
   <div class="legal" id="legal"></div>
 </div></footer>
 <div class="toast" id="toast"></div>
@@ -355,6 +366,74 @@ footer small{color:#9a9a9a}
 <script>
 {
 /* ====== 這裡改設定 ====== */
+/* ===== 多語：中文寫在 HTML；這裡放英文、越南文。資訊清單內容不翻譯 ===== */
+const I18N={
+en:{nav_lists:'Guides',nav_rooms:'Rentals',nav_book:'Book',nav_contact:'Contact',back_lists:'← All guides',zh_only:'This guide is available in Chinese only.',to_top:'↑ Back to top',list_with_us:'List with us',
+hero_h1:'Watched our video?<br>Enter the keyword to get the guide',kw_ph:'Search keyword',go:'Open',badge:'Renovated rooms · Real photos',
+i_tenant:"I'm a tenant",cta_tenant:'Like this room?',cta_tenant_go:'Book a viewing →',i_landlord:"I'm a landlord",cta_landlord:'Want a makeover?',cta_landlord_go:'List with us →',
+lists_h2:'Guides from our videos',lists_lead:'Our guides are in Chinese. Tap one to open it.',
+rooms_h2:'Fuzhong Business Center | Shared offices in Banqiao',rooms_lead:'Newly renovated private offices for 1–10 people, with company registration, accounting and legal support.<br>Sec. 1, Sichuan Rd., Banqiao, New Taipei · about 10 min walk from Fuzhong MRT.',rooms_price:' / month and up (private office)',
+feat1:'Rent includes utilities, management fee and fast internet',feat2:'Ergonomic desks and chairs',feat3:'Private A/C and electronic access',feat4:'20-person meeting room (10 hrs / month)',feat5:'3-person recording studio (hourly discount)',feat6:'Lounge and mail service',feat7:'24-hour CCTV',feat8:'Chunghwa Telecom broadband, Wi-Fi throughout',feat9:'Fridge, microwave, RO water dispenser',feat10:'Regular cleaning and trash collection',
+th_plan:'Plan',th_rent:'Monthly',room_a03:'Expansion Room A03',room_a05:'Growth Room A05',room_a06:'Starter Room A06 · 5 ping',room_virtual:'Virtual office (registered address)<br><small>Limited-time offer</small>',
+rooms_note:'Deposit: 2 months. Minimum lease: 1 year. Free viewings anytime; a service fee applies on signing. Based on our 591 listing (R21899331); prices and availability subject to confirmation.',
+book_visit:'Book a visit',full591:'Full listing on 591',more_h2:'All listings',more_lead:'Tap a card to see photos, location and details on 591.',f_city:'Area',f_kind:'Type',f_sub_rent:'Room',f_sub_office:'Plan',
+book_h2:'Book a viewing',book_callout:'Fill in the form, tap <mark>“Generate message”</mark>, then paste it into LINE. We’ll arrange the rest.',rules_h:'House rules',rule1:'No smoking; no adult-entertainment businesses',rule2:'Free viewings; service fee charged on signing',
+contact_h2:'Reach the right team for a faster reply',contact_lead:'Add the LINE account that fits you and our team will reply.',follow:'Follow us for new videos, tips and listings',
+tagline:'Studios · Offices · Rentals & sales',ms_lin:'Ms. Lin',mr_xu:'Mr. Xu',disclaimer:'Guides are general information. Laws and subsidies follow the latest government announcements.',
+more_show:'Show more',more_hide:'Show less',kw_label:'Keyword: ',open_list:'Open',all:'All',notfound:'No guide found for “{q}”. Try a keyword below, or message us on LINE (see Contact).',
+copy_list:'Copy guide',copy_link:'Copy link',ask_line:'Ask on LINE',updated:'Updated: ',sources:'Sources: ',copied:'Copied',copy_fail:'Long-press the text to copy',add_line:'Add on LINE',soon:'Coming soon',
+empty:'Nothing here yet (｡•́︿•̀｡)<br>We’re working on bringing you more great places — stay tuned!',month:'/ month',month_up:'/ month+',
+pt_home:'Room8 Dream House',pt_lists:'Guides',pt_rooms:'Rentals',pt_book:'Book a viewing',pt_contact:'Contact'},
+vi:{nav_lists:'Cẩm nang',nav_rooms:'Cho thuê',nav_book:'Đặt lịch',nav_contact:'Liên hệ',back_lists:'← Tất cả cẩm nang',zh_only:'Cẩm nang này hiện chỉ có bản tiếng Trung.',to_top:'↑ Lên đầu trang',list_with_us:'Ký gửi nhà',
+hero_h1:'Xem video xong?<br>Nhập từ khóa để nhận cẩm nang',kw_ph:'Tìm từ khóa',go:'Mở',badge:'Phòng sau cải tạo · Ảnh thật',
+i_tenant:'Tôi là người thuê',cta_tenant:'Thích phòng thế này?',cta_tenant_go:'Đặt lịch xem →',i_landlord:'Tôi là chủ nhà',cta_landlord:'Muốn cải tạo nhà?',cta_landlord_go:'Ký gửi nhà →',
+lists_h2:'Cẩm nang từ video',lists_lead:'Các cẩm nang hiện chỉ có tiếng Trung. Nhấn để mở.',
+rooms_h2:'Trung tâm văn phòng Fuzhong | Văn phòng chia sẻ tại Banqiao',rooms_lead:'Văn phòng riêng mới cải tạo cho 1–10 người, hỗ trợ đăng ký công ty, kế toán và tư vấn pháp lý.<br>Đường Sichuan đoạn 1, Banqiao, Tân Bắc · đi bộ khoảng 10 phút từ ga MRT Fuzhong.',rooms_price:' / tháng trở lên (văn phòng riêng)',
+feat1:'Giá thuê đã gồm điện nước, phí quản lý và internet tốc độ cao',feat2:'Bàn ghế công thái học',feat3:'Máy lạnh riêng, cửa khóa điện tử',feat4:'Phòng họp 20 người (10 giờ / tháng)',feat5:'Phòng thu âm 3 người (giá theo giờ ưu đãi)',feat6:'Khu tiếp khách, dịch vụ nhận thư',feat7:'Camera giám sát 24 giờ',feat8:'Internet Chunghwa Telecom, Wi-Fi toàn khu',feat9:'Tủ lạnh, lò vi sóng, máy lọc nước RO',feat10:'Dọn dẹp định kỳ, thu gom rác',
+th_plan:'Gói',th_rent:'Giá tháng',room_a03:'Phòng Mở rộng A03',room_a05:'Phòng Phát triển A05',room_a06:'Phòng Khởi đầu A06 · 5 ping',room_virtual:'Văn phòng ảo (địa chỉ đăng ký)<br><small>Ưu đãi có thời hạn</small>',
+rooms_note:'Đặt cọc 2 tháng, thuê tối thiểu 1 năm, có thể hẹn xem bất cứ lúc nào. Xem phòng miễn phí, thu phí dịch vụ khi ký hợp đồng. Thông tin theo tin đăng 591 (R21899331); giá và tình trạng phòng vui lòng liên hệ xác nhận.',
+book_visit:'Đặt lịch tham quan',full591:'Xem tin đầy đủ trên 591',more_h2:'Tất cả tin đăng',more_lead:'Nhấn vào thẻ để xem ảnh, vị trí và chi tiết trên 591.',f_city:'Khu vực',f_kind:'Loại',f_sub_rent:'Loại phòng',f_sub_office:'Gói',
+book_h2:'Đặt lịch xem phòng',book_callout:'Điền thông tin, nhấn <mark>“產生預約訊息 Generate message”</mark> rồi dán vào LINE, chúng tôi sẽ sắp xếp.',rules_h:'Lưu ý',rule1:'Cấm hút thuốc, cấm kinh doanh ngành giải trí đặc biệt',rule2:'Xem phòng miễn phí, thu phí dịch vụ khi ký hợp đồng',
+contact_h2:'Liên hệ đúng bộ phận để được trả lời nhanh hơn',contact_lead:'Hãy kết bạn tài khoản LINE phù hợp, nhân viên phụ trách sẽ trả lời bạn.',follow:'Theo dõi để xem video, thông tin và phòng mới nhất',
+tagline:'Studio · Văn phòng · Cho thuê & mua bán',ms_lin:'Chị Lin',mr_xu:'Anh Xu',disclaimer:'Cẩm nang chỉ mang tính tham khảo; luật và trợ cấp theo thông báo mới nhất của chính phủ.',
+more_show:'Xem thêm',more_hide:'Thu gọn',kw_label:'Từ khóa: ',open_list:'Mở',all:'Tất cả',notfound:'Không tìm thấy cẩm nang “{q}”. Hãy thử từ khóa bên dưới hoặc nhắn LINE cho chúng tôi (mục Liên hệ).',
+copy_list:'Sao chép',copy_link:'Sao chép liên kết',ask_line:'Hỏi qua LINE',updated:'Cập nhật: ',sources:'Nguồn: ',copied:'Đã sao chép',copy_fail:'Nhấn giữ để sao chép',add_line:'Kết bạn LINE',soon:'Sắp ra mắt',
+empty:'Chưa có phòng nào (｡•́︿•̀｡)<br>Chúng tôi đang tìm thêm phòng tốt, hãy chờ nhé!',month:'/ tháng',month_up:'/ tháng trở lên',
+pt_home:'Room8 Dream House',pt_lists:'Cẩm nang',pt_rooms:'Cho thuê',pt_book:'Đặt lịch xem phòng',pt_contact:'Liên hệ'}};
+const VOCAB={ /* 選單、標籤、分組：中文 → [英文, 越南文] */
+'全部':['All','Tất cả'],'台北':['Taipei','Đài Bắc'],'新北':['New Taipei','Tân Bắc'],'桃園':['Taoyuan','Đào Viên'],'租屋':['Homes','Thuê nhà'],'商辦':['Office','Văn phòng'],
+'套房':['Studio','Phòng khép kín'],'雅房':['Room (shared bath)','Phòng dùng chung WC'],'借址登記':['Registered address','Địa chỉ đăng ký'],'一般':['Standard','Thông thường'],
+'辦公室':['Office','Văn phòng'],'場地':['Venue','Mặt bằng sự kiện'],'可租補':['Rent subsidy OK','Được trợ cấp thuê'],'住宅':['Homes','Nhà ở'],'辦公／商用':['Office & commercial','Văn phòng & thương mại'],
+'房東':['Landlords','Chủ nhà'],'工作室':['Studios','Studio'],
+'住宅房客':['Residential','Thuê nhà ở'],'我想租屋':["I'm looking for a home",'Tôi muốn thuê nhà'],'找住宅、看房問題都可以問。':['Ask about homes and viewings.','Hỏi về nhà ở và lịch xem phòng.'],
+'商辦房客':['Office','Văn phòng'],'我想租工作室／辦公室':['I want an office or studio','Tôi muốn thuê văn phòng'],'商務空間、辦公室租賃諮詢。':['Business space and office rentals.','Tư vấn thuê văn phòng, không gian kinh doanh.'],
+'房東專線':['Landlords','Chủ nhà'],'我是房東':["I'm a landlord",'Tôi là chủ nhà'],'委託出租、代租代管、房屋買賣諮詢。':['Leasing, property management and sales.','Cho thuê, quản lý và mua bán nhà.'],
+'公司名稱':['Company','Tên công ty'],'統一編號':['Tax ID','Mã số thuế'],'地址':['Address','Địa chỉ'],'不動產經紀人':['Licensed broker','Môi giới bất động sản'],'不動產營業員':['Real estate agent','Nhân viên bất động sản']};
+const LTR={ /* 物件名稱與地點：591 編號 → [英文名稱, 越南文名稱, 英文地點, 越南文地點] */
+'17973302':['Furnished co-living room near Kunyang MRT','Phòng ở ghép đủ nội thất gần ga Kunyang','Nangang, Taipei · Zhongxiao E. Rd. Sec. 6 · 5.5 ping','Nangang, Đài Bắc · đường Zhongxiao Đông đoạn 6 · 5,5 ping'],
+'21741575':['Room in elevator building near Cathay Hospital','Phòng tòa nhà có thang máy gần BV Cathay','Xizhi, New Taipei · Jiancheng Rd. · 5 ping','Xizhi, Tân Bắc · đường Jiancheng · 5 ping'],
+'21739017':['Furnished studio on Jingguo Rd.','Phòng khép kín đủ nội thất đường Jingguo','Taoyuan Dist., Taoyuan · Jingguo Rd. · 5 ping','Quận Taoyuan, Đào Viên · đường Jingguo · 5 ping'],
+'22325362':['Room on Linkou St. near Guangci MRT','Phòng phố Linkou gần ga Guangci','Xinyi, Taipei · Linkou St. · 5.5 ping','Xinyi, Đài Bắc · phố Linkou · 5,5 ping'],
+'22131062':['Cozy room on Linkou St. near Yongchun MRT','Phòng xinh phố Linkou gần ga Yongchun','Xinyi, Taipei · Linkou St. · 4 ping','Xinyi, Đài Bắc · phố Linkou · 4 ping'],
+'21719846':['Furnished room near Xinyi Anhe MRT','Phòng đủ nội thất gần ga Xinyi Anhe','Da’an, Taipei · Xinyi Rd. Sec. 4 · 5.5 ping','Da’an, Đài Bắc · đường Xinyi đoạn 4 · 5,5 ping'],
+'21935481':['Move-in-ready room in Neihu','Phòng vào ở ngay tại Neihu','Neihu, Taipei · Xinming Rd. · 5 ping','Neihu, Đài Bắc · đường Xinming · 5 ping'],
+'19693119':['Cat-friendly studio on Xiyuan Rd.','Phòng khép kín đường Xiyuan, cho nuôi mèo','Wanhua, Taipei · Xiyuan Rd. Sec. 2 · 7 ping','Wanhua, Đài Bắc · đường Xiyuan đoạn 2 · 7 ping'],
+'17598528':['Stylish room with balcony, elevator building','Phòng đẹp có ban công, tòa nhà có thang máy','Shulin, New Taipei · Dayi Rd. · 7 ping','Shulin, Tân Bắc · đường Dayi · 7 ping'],
+'21258059':['Spacious move-in-ready studio in Zhongli','Phòng khép kín rộng tại Zhongli, vào ở ngay','Zhongli, Taoyuan · Wuguang 3rd St. · 8 ping','Zhongli, Đào Viên · phố Wuguang 3 · 8 ping'],
+'21899331':['Fuzhong Business Center | Shared offices','Trung tâm văn phòng Fuzhong | Văn phòng chia sẻ','Banqiao, New Taipei · Sichuan Rd. Sec. 1 · 1–10 people','Banqiao, Tân Bắc · đường Sichuan đoạn 1 · 1–10 người'],
+'21899397':['Company registration / virtual office','Đăng ký công ty / văn phòng ảo','Banqiao, New Taipei · Sichuan Rd. Sec. 1','Banqiao, Tân Bắc · đường Sichuan đoạn 1'],
+'22142331':['Banqiao exhibition & event space (daily rental)','Không gian triển lãm, sự kiện tại Banqiao (thuê theo ngày)','Banqiao, New Taipei · Sichuan Rd. Sec. 1 · 15 ping','Banqiao, Tân Bắc · đường Sichuan đoạn 1 · 15 ping'],
+'22056377':['Office next to Taipei Main Station','Văn phòng cạnh ga Đài Bắc','Zhongzheng, Taipei · Zhongxiao W. Rd. Sec. 1 · 23.5 ping','Zhongzheng, Đài Bắc · đường Zhongxiao Tây đoạn 1 · 23,5 ping']};
+let LANG='zh';try{LANG=localStorage.getItem('r8lang')||'zh'}catch(e){}
+if(!['zh','en','vi'].includes(LANG))LANG='zh';
+const LI=()=>LANG==='en'?0:1;
+const T=(k,zh)=>LANG==='zh'?zh:((I18N[LANG]||{})[k]??zh);
+const V=zh=>LANG==='zh'||!VOCAB[zh]?zh:VOCAB[zh][LI()];
+const lid=x=>(String(x.url).match(/(\d{7,})/)||[])[1];
+const LT=(x,i)=>LANG==='zh'||!LTR[lid(x)]?null:LTR[lid(x)][LI()+i];
+const PRICE=s=>LANG==='zh'?s:String(s).replace('/ 月起',T('month_up')).replace('/ 月',T('month'));
+let rerender=[];
+
 const CONTACT={tel1:'0970-552-234',tel2:'0937-376-764'};
 /* LINE 官方帳號：網址留空 '' 會顯示「即將開放」 */
 const LINES={
@@ -540,12 +619,12 @@ const lineUrl=LINES.tenant.url;
   paint();play();
  }}
 if(LINES.landlord.url){$('#ownerCta').href=LINES.landlord.url;$('#ownerCta2').href=LINES.landlord.url}
-$('#featMore').addEventListener('click',e=>{const f=$('#feat'),open=f.classList.toggle('fold')===false;e.currentTarget.setAttribute('aria-expanded',open);e.currentTarget.textContent=open?'收合':'顯示更多'});
-$('#featMore').textContent='顯示更多';
+$('#featMore').addEventListener('click',e=>{const f=$('#feat'),open=f.classList.toggle('fold')===false;e.currentTarget.setAttribute('aria-expanded',open);e.currentTarget.textContent=open?T('more_hide','收合'):T('more_show','顯示更多')});
+const drawMore=()=>{$('#featMore').textContent=$('#feat').classList.contains('fold')?T('more_show','顯示更多'):T('more_hide','收合')};drawMore();rerender.push(drawMore);
 $('#roomBook').addEventListener('click',()=>{$('#bType').value='商務／辦公空間';$('#bType').dispatchEvent(new Event('input'))});
 /* 公司資訊：留空 '' 的項目不會顯示 */
 const COMPANY=[['公司名稱','唐昕空間設計有限公司'],['統一編號','94167306'],['地址','105 臺北市松山區東勢里南京東路四段 75 號 4 樓之 1'],['不動產經紀人','廖凱恩（114）新北經字第 004875 號'],['不動產營業員','蔡昕諭（112）登字第 446964 號']];
-$('#legal').innerHTML=COMPANY.filter(c=>c[1]).map(c=>'<span>'+esc(c[0])+'：'+esc(c[1])+'</span>').join('');
+const drawLegal=()=>{$('#legal').innerHTML=COMPANY.filter(c=>c[1]).map(c=>'<span>'+esc(V(c[0]))+(LANG==='zh'?'：':': ')+esc(c[1])+'</span>').join('')};drawLegal();rerender.push(drawLegal);
 $('#toTop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 if(LISTINGS.length){$('#more').hidden=false;
  const city=x=>x.meta.slice(0,2),kind=x=>x.cat==='住宅'?'租屋':'商辦',sub=x=>kind(x)==='租屋'?x.tag:(x.tag==='借址登記'?'借址登記':'一般');
@@ -553,15 +632,15 @@ if(LISTINGS.length){$('#more').hidden=false;
  const uniq=a=>[...new Set(a)];
  const CITIES=['台北','新北','桃園'],SUBS={'租屋':['套房','雅房'],'商辦':['借址登記','一般']};
  const OPT={city:['全部',...CITIES,...uniq(LISTINGS.map(city)).filter(c=>!CITIES.includes(c))],kind:['全部','租屋','商辦'],get sub(){return ['全部',...(SUBS[F.kind]||[])]}};
- const card=x=>'<a class="lcard" href="'+esc(x.url)+'" target="_blank" rel="noopener"><span class="tags"><span class="tag">'+esc(x.tag)+'</span>'+(x.rb?'<span class="tag rb">可租補</span>':'')+'</span><h3>'+esc(x.title)+'</h3>'+(x.meta?'<span class="meta">'+esc(x.meta)+'</span>':'')+(x.price?'<span class="pr">'+esc(x.price)+'</span>':'')+'<span class="go591" aria-hidden="true">→</span></a>';
- const paintF=()=>{document.querySelectorAll('#lfilt .filters').forEach(d=>{const k=d.dataset.f;d.innerHTML=OPT[k].map(o=>'<button type="button" aria-pressed="'+(F[k]===o)+'" data-v="'+esc(o)+'">'+esc(o)+'</button>').join('')});$('#subRow').hidden=F.kind==='全部';$('#subRow span').textContent=F.kind==='租屋'?'房型':'方案'};
+ const card=x=>'<a class="lcard" href="'+esc(x.url)+'" target="_blank" rel="noopener"><span class="tags"><span class="tag">'+esc(V(x.tag))+'</span>'+(x.rb?'<span class="tag rb">'+esc(V('可租補'))+'</span>':'')+'</span><h3>'+esc(LT(x,0)||x.title)+'</h3>'+(x.meta?'<span class="meta">'+esc(LT(x,2)||x.meta)+'</span>':'')+(x.price?'<span class="pr">'+esc(PRICE(x.price))+'</span>':'')+'<span class="go591" aria-hidden="true">→</span></a>';
+ const paintF=()=>{document.querySelectorAll('#lfilt .filters').forEach(d=>{const k=d.dataset.f;d.innerHTML=OPT[k].map(o=>'<button type="button" aria-pressed="'+(F[k]===o)+'" data-v="'+esc(o)+'">'+esc(V(o))+'</button>').join('')});$('#subRow').hidden=F.kind==='全部';$('#subRow span').textContent=F.kind==='租屋'?T('f_sub_rent','房型'):T('f_sub_office','方案')};
  const num=x=>+(String(x.price||'').replace(/[^\d]/g,''))||Infinity;
  const paintL=()=>{const L=LISTINGS.slice().sort((a,b)=>num(a)-num(b)).filter(x=>(F.city==='全部'||city(x)===F.city)&&(F.kind==='全部'||kind(x)===F.kind)&&(F.sub==='全部'||sub(x)===F.sub));
-  $('#lgrid').innerHTML=L.length?uniq(LISTINGS.map(x=>x.cat)).filter(c=>L.some(x=>x.cat===c)).map(c=>'<h3 class="lsub">'+esc(c)+'</h3><div class="lgrid">'+L.filter(x=>x.cat===c).map(card).join('')+'</div>').join(''):'<p class="lempty">這裡暫時空空的 (｡•́︿•̀｡)<br>我們正在努力找更多好物件，敬請期待！</p>'};
+  $('#lgrid').innerHTML=L.length?uniq(LISTINGS.map(x=>x.cat)).filter(c=>L.some(x=>x.cat===c)).map(c=>'<h3 class="lsub">'+esc(V(c))+'</h3><div class="lgrid">'+L.filter(x=>x.cat===c).map(card).join('')+'</div>').join(''):'<p class="lempty">'+T('empty','這裡暫時空空的 (｡•́︿•̀｡)<br>我們正在努力找更多好物件，敬請期待！')+'</p>'};
  $('#lfilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentElement.dataset.f;F[k]=b.dataset.v;if(k==='kind')F.sub='全部';paintF();paintL()});
- paintF();paintL();}
+ paintF();paintL();rerender.push(()=>{paintF();paintL()});}
 $('#tel1').textContent=CONTACT.tel1;$('#tel2').textContent=CONTACT.tel2;
-$('#who').innerHTML=Object.values(LINES).map(l=>'<div class="card'+(l.url?'':' soon')+'"><div class="kw">'+esc(l.name)+'</div><h3>'+esc(l.who)+'</h3><p>'+esc(l.desc)+'</p>'+(l.url?'<a class="btn line" href="'+esc(l.url)+'" target="_blank" rel="noopener">加入 LINE</a>':'<span class="btn">即將開放</span>')+'</div>').join('');
+const drawWho=()=>{$('#who').innerHTML=Object.values(LINES).map(l=>'<div class="card'+(l.url?'':' soon')+'"><div class="kw">'+esc(V(l.name))+'</div><h3>'+esc(V(l.who))+'</h3><p>'+esc(V(l.desc))+'</p>'+(l.url?'<a class="btn line" href="'+esc(l.url)+'" target="_blank" rel="noopener">'+T('add_line','加入 LINE')+'</a>':'<span class="btn">'+T('soon','即將開放')+'</span>')+'</div>').join('')};drawWho();rerender.push(drawWho);
 const soc=SOCIAL.filter(s=>s.url||!s.hide).map(s=>s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name)+'</a>':'<span>'+esc(s.name)+' 即將上線</span>').join('');
 $('#socials').innerHTML=soc;
 $('#socials2').innerHTML=soc;
@@ -569,20 +648,20 @@ const bookKey=()=>{const t=$('#bType').value;return /工作室|商務/.test(t)?'
 const syncBook=()=>{$('#lineBtn2').href=lineFor(bookKey())};
 $('#bType').addEventListener('change',syncBook);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)};
-const copy=async txt=>{try{await navigator.clipboard.writeText(txt);toast('已複製')}catch(e){toast('請長按文字手動複製')}};
+const copy=async txt=>{try{await navigator.clipboard.writeText(txt);toast(T('copied','已複製'))}catch(e){toast(T('copy_fail','請長按文字手動複製'))}};
 const find=q=>{q=q.trim().replace(/^[#＃]/,'');if(!q)return null;return LISTS.find(l=>l.id===q||l.kw.some(k=>q.includes(k)||k.includes(q))||l.title.includes(q))};
 const flat=x=>Array.isArray(x)?x[0]+(x[1]?'：'+x[1]:''):x;
 const asText=l=>l.title+'\n'+(l.groups?(l.lead?'\n'+l.lead.map(x=>x[0]+'：'+x[1]).join('\n')+'\n':'')+l.groups.map(g=>'\n'+g.h+(g.table?'\n'+g.table.slice(1).map(rw=>'・'+rw.map(c=>c&&typeof c==='object'?c.t+' '+c.u:c).join('｜')).join('\n'):'')+(g.items?'\n'+g.items.map(x=>'□ '+flat(x)).join('\n'):'')).join('\n'):l.items.map((x,i)=>(i+1)+'. '+flat(x)).join('\n'))+(l.src?'\n\n官方資料（'+l.upd+'）：\n'+l.src.map(s=>s.t+' '+s.u).join('\n'):'')+'\n\n— Room8 心寓';
 function show(l,q){
   const r=$('#result');
-  if(!l){r.innerHTML='<div class="res miss">找不到「'+esc(q)+'」的清單。試試下面的熱門關鍵字，或到「聯絡我們」加 LINE 直接問我們。</div>';return}
+  if(!l){r.innerHTML='<div class="res miss">'+(LANG==='zh'?'找不到「'+esc(q)+'」的清單。試試下面的熱門關鍵字，或到「聯絡我們」加 LINE 直接問我們。':T('notfound','').replace('{q}',esc(q)))+'</div>';return}
   r.innerHTML='';
-  const srcs=l.src?'<p class="srcs">資料更新：'+esc(l.upd)+'｜'+(l.groups?'資料來源：':'官方資料：')+l.src.map(s=>'<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.t)+'</a>').join('、')+'</p>':'';
+  const srcs=l.src?'<p class="srcs">'+T('updated','資料更新：')+esc(l.upd)+'｜'+(LANG==='zh'?(l.groups?'資料來源：':'官方資料：'):T('sources',''))+l.src.map(s=>'<a href="'+esc(s.u)+'" target="_blank" rel="noopener">'+esc(s.t)+'</a>').join('、')+'</p>':'';
   const li=x=>Array.isArray(x)?'<li><b>'+esc(x[0])+'</b>'+(x[1]?'：'+esc(x[1]):'')+'</li>':'<li>'+esc(x)+'</li>';
   const tbl=t=>'<div class="scroll"><table class="tx"><thead><tr>'+t[0].map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+t.slice(1).map(rw=>'<tr>'+rw.map((c,k)=>'<td data-l="'+esc(t[0][k])+'">'+(c&&typeof c==='object'?'<a href="'+esc(c.u)+'" target="_blank" rel="noopener">'+esc(c.t)+'</a>':esc(c))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
   const body=l.groups?(l.intro?'<p>'+esc(l.intro)+'</p>':'')+(l.lead?l.lead.map(x=>'<p><b>'+esc(x[0])+'：</b>'+esc(x[1])+'</p>').join(''):'')+(l.tip?'<p class="tipbox"><b>小提醒</b><br>'+esc(l.tip)+'</p>':'')+l.groups.map(g=>'<h4>'+esc(g.h)+'</h4>'+(g.p?'<p>'+esc(g.p)+'</p>':'')+(g.table?tbl(g.table):'')+(g.items?'<ol class="chk">'+g.items.map(li).join('')+'</ol>':'')+(g.after?'<p class="mute">'+esc(g.after)+'</p>':'')).join(''):'<p>'+esc(l.desc)+'</p><ol>'+l.items.map(li).join('')+'</ol>';
   const lk=l.cat==='工作室'?'office':l.cat==='房東'?'landlord':'tenant';
-  const acts='<div class="acts"><button class="ghost cp">複製清單</button><button class="ghost cl">複製分享連結</button><a class="btn line" target="_blank" rel="noopener" href="'+esc(lineFor(lk))+'">加 LINE 問細節</a></div>';
+  const acts='<div class="acts"><button class="ghost cp">'+T('copy_list','複製清單')+'</button><button class="ghost cl">'+T('copy_link','複製分享連結')+'</button><a class="btn line" target="_blank" rel="noopener" href="'+esc(lineFor(lk))+'">'+T('ask_line','加 LINE 問細節')+'</a></div>';
   $('#listBody').innerHTML='<div class="kwtag">留言關鍵字：'+l.kw.map(esc).join('、')+'</div><h1>'+esc(l.title)+'</h1><div class="res">'+body+acts+srcs+'</div>';
   document.querySelectorAll('#listBody .cp').forEach(b=>b.onclick=()=>copy(asText(l)));
   document.querySelectorAll('#listBody .cl').forEach(b=>b.onclick=()=>copy(location.href.split('#')[0]+'#'+l.id));
@@ -596,7 +675,7 @@ function route(){
   if(l){pgs.forEach(e=>e.classList.add('off'));$('#listView').hidden=false;show(l);setNav('lists');scrollTo(0,0);return}
   $('#listView').hidden=true;const p=PG[id]||'home';
   pgs.forEach(e=>e.classList.toggle('off',e.dataset.pg!==p));
-  document.title=p==='home'?'Room8心寓官方網站':PGT[p]+'｜Room8 心寓';setNav(p);
+  document.title=p==='home'?(LANG==='zh'?'Room8心寓官方網站':T('pt_home')):T('pt_'+p,PGT[p])+(LANG==='zh'?'｜Room8 心寓':' | Room8');setNav(p);
   if(id==='more'&&!$('#more').hidden)$('#more').scrollIntoView();else scrollTo(0,0);
 }
 function open(q){const l=find(q);if(!l){show(null,q);return}$('#result').innerHTML='';if(location.hash==='#'+l.id)route();else location.hash=l.id}
@@ -606,17 +685,17 @@ $('#chips').innerHTML=LISTS.map(l=>'<a class="chip" href="#'+l.id+'">'+esc(l.kw[
 const cats=['全部',...new Set(LISTS.map(l=>l.cat))];let cur='全部';
 function grid(){
   $('#filters').hidden=cats.length<=2;
-  $('#filters').innerHTML=cats.map(c=>'<button aria-pressed="'+(c===cur)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('');
-  $('#grid').innerHTML=LISTS.filter(l=>cur==='全部'||l.cat===cur).map(l=>'<div class="card"><div class="kw">留言關鍵字：'+l.kw.slice(0,2).map(esc).join('、')+'</div><h3>'+esc(l.title).replace('（','<br class="mbr">（')+'</h3><p>'+esc(l.desc)+'</p><a class="btn ghost2" href="#'+l.id+'" aria-label="打開'+esc(l.title)+'"><span>打開</span><span>清單</span></a></div>').join('');
+  $('#filters').innerHTML=cats.map(c=>'<button aria-pressed="'+(c===cur)+'" data-c="'+esc(c)+'">'+esc(V(c))+'</button>').join('');
+  $('#grid').innerHTML=LISTS.filter(l=>cur==='全部'||l.cat===cur).map(l=>'<div class="card"><div class="kw">'+T('kw_label','留言關鍵字：')+l.kw.slice(0,2).map(esc).join('、')+'</div><h3>'+esc(l.title).replace('（','<br class="mbr">（')+'</h3><p>'+esc(l.desc)+'</p><a class="btn ghost2" href="#'+l.id+'" aria-label="打開'+esc(l.title)+'">'+(LANG==='zh'?'<span>打開</span><span>清單</span>':'<span>'+T('open_list')+'</span>')+'</a></div>').join('');
 }
 $('#filters').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;grid()}};
-grid();
+grid();rerender.push(grid);
 addEventListener('hashchange',route);route();
 const fields=['lType','oCo','oType','bType','bName','bTel','bJob','bAge','bSmoke','bPet','bPetNote','bPpl','bRel','bDate','bTerm','bBudget','bNote'];
-const WD='日一二三四五六';
+const WD='日一二三四五六',WDE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const pad=n=>String(n).padStart(2,'0');
-const DAYS=[...Array(10)].map((_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i+1);return{iso:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),lab:(d.getMonth()+1)+'/'+d.getDate(),wd:WD[d.getDay()],we:d.getDay()%6===0}});
-$('#days').innerHTML=DAYS.map(d=>'<div class="day'+(d.we?' we':'')+'"><b>'+d.lab+' <small>('+d.wd+')</small></b><div class="ap"><button type="button" class="tg" data-d="'+d.iso+'" data-p="上午" aria-pressed="false">上午</button><button type="button" class="tg" data-d="'+d.iso+'" data-p="下午" aria-pressed="false">下午</button></div></div>').join('');
+const DAYS=[...Array(10)].map((_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i+1);return{iso:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),lab:(d.getMonth()+1)+'/'+d.getDate(),wd:WD[d.getDay()],wde:WDE[d.getDay()],we:d.getDay()%6===0}});
+$('#days').innerHTML=DAYS.map(d=>'<div class="day'+(d.we?' we':'')+'"><b>'+d.lab+' <small>('+d.wd+' '+d.wde+')</small></b><div class="ap"><button type="button" class="tg" data-d="'+d.iso+'" data-p="上午" aria-pressed="false">上午 AM</button><button type="button" class="tg" data-d="'+d.iso+'" data-p="下午" aria-pressed="false">下午 PM</button></div></div>').join('');
 const saveT=()=>{try{const d=JSON.parse(localStorage.getItem('r8book')||'{}');d.slots=[...document.querySelectorAll('#timeBox .tg[aria-pressed=true]')].map(b=>b.dataset.q||b.dataset.d+'|'+b.dataset.p);localStorage.setItem('r8book',JSON.stringify(d))}catch(e){}};
 $('#timeBox').addEventListener('click',e=>{const b=e.target.closest('.tg');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');saveT()});
 const timeText=()=>{
@@ -626,7 +705,7 @@ const timeText=()=>{
 };
 const isRent=()=>/住宅/.test($('#bType').value);
 const isOffice=()=>/商務/.test($('#bType').value);
-const syncForm=()=>{$('#tenantBox').hidden=!isRent();const of=isOffice();$('#officeBox').hidden=!of;const ld=/房東/.test($('#bType').value);$('#landBox').hidden=!ld;$('#lName').textContent=of?'3. 承租負責人姓名':ld?'2. 姓名':'1. 姓名';$('#lTel').textContent=of?'4. 聯絡電話':ld?'3. 電話':'2. 電話';$('#petWrap').hidden=$('#bPet').value!=='有';$('#relWrap').hidden=!(+$('#bPpl').value>1);syncBook()};
+const syncForm=()=>{$('#tenantBox').hidden=!isRent();const of=isOffice();$('#officeBox').hidden=!of;const ld=/房東/.test($('#bType').value);$('#landBox').hidden=!ld;$('#lName').textContent=of?'3. 承租負責人姓名 Contact person':ld?'2. 姓名 Name':'1. 姓名 Name';$('#lTel').textContent=of?'4. 聯絡電話 Phone':ld?'3. 電話 Phone':'2. 電話 Phone';$('#petWrap').hidden=$('#bPet').value!=='有';$('#relWrap').hidden=!(+$('#bPpl').value>1);syncBook()};
 try{const d=JSON.parse(localStorage.getItem('r8book')||'{}');fields.forEach(f=>{if(d[f])$('#'+f).value=d[f]});(d.slots||[]).forEach(s=>{const [a,p]=s.split('|');const b=p?document.querySelector('#days .tg[data-d="'+a+'"][data-p="'+p+'"]'):document.querySelector('#quick .tg[data-q="'+a+'"]');if(b)b.setAttribute('aria-pressed','true')});(d.needs||[]).forEach(n=>{const c=[...document.querySelectorAll('.bNeed')].find(x=>x.value===n);if(c)c.checked=true})}catch(e){}
 if(!$('#bType').value)$('#bType').selectedIndex=0;
 syncForm();
@@ -639,24 +718,36 @@ $('#bookForm').addEventListener('submit',e=>{
   let msg;
   if(isOffice()){
     const miss=[['oCo','從事行業'],['oType','租借內容']].filter(([f])=>!v(f)).map(x=>x[1]);
-    if(miss.length){$('#bWarn').textContent='還沒填：'+miss.join('、');$('#bWarn').hidden=false;$('#bookOut').innerHTML='';return}
+    if(miss.length){$('#bWarn').textContent='還沒填 Please fill in：'+miss.join('、');$('#bWarn').hidden=false;$('#bookOut').innerHTML='';return}
     $('#bWarn').hidden=true;
     msg='您好，我想詢問「商務／辦公空間」\n從事行業：'+v('oCo')+'\n租借內容：'+v('oType')+'\n承租負責人姓名：'+v('bName')+'\n聯絡電話：'+v('bTel')+'\n方便看房時段：'+(timeText()||'皆可，請與我聯絡')+(v('bNote')?'\n補充：'+v('bNote'):'');
   }else if(isRent()){
     const miss=[['bJob','職業'],['bAge','年齡'],['bSmoke','是否抽菸'],['bPet','是否養寵物'],['bPpl','入住人數'],['bDate','預計入住日'],['bTerm','預計租期'],['bBudget','預算']].filter(([f])=>!v(f)).map(x=>x[1]);
-    if(miss.length){$('#bWarn').textContent='還沒填：'+miss.join('、')+'（完整回答能更快媒合房東）';$('#bWarn').hidden=false;$('#bookOut').innerHTML='';return}
+    if(miss.length){$('#bWarn').textContent='還沒填 Please fill in：'+miss.join('、')+'（完整回答能更快媒合房東）';$('#bWarn').hidden=false;$('#bookOut').innerHTML='';return}
     $('#bWarn').hidden=true;
     const pet=v('bPet')==='有'?'有，'+(v('bPetNote')||'未填種類'):'否';
     const ppl=+v('bPpl');
     msg='您好，我想預約看「'+v('bType')+'」\n1. 姓名：'+v('bName')+'\n2. 電話：'+v('bTel')+'\n3. 職業：'+v('bJob')+'\n4. 年齡：'+v('bAge')+'\n5. 是否有抽菸：'+v('bSmoke')+'\n6. 是否有養寵物：'+pet+'\n7. 入住人數：'+ppl+' 人\n8. 預計入住日：'+v('bDate')+'\n9. 同住人關係：'+(ppl>1?(v('bRel')||'未填'):'無同住人')+'\n10. 預計租期：'+v('bTerm')+'\n11. 預算：'+v('bBudget')+'\n12. 其他需求：'+(needs().join('、')||'無')+'\n方便看房時段：'+(timeText()||'皆可，請與我聯絡')+(v('bNote')?'\n補充：'+v('bNote'):'');
   }else{
-    if(!v('lType')){$('#bWarn').textContent='還沒填：委託方式';$('#bWarn').hidden=false;$('#bookOut').innerHTML='';return}
+    if(!v('lType')){$('#bWarn').textContent='還沒填 Please fill in：委託方式 Service';$('#bWarn').hidden=false;$('#bookOut').innerHTML='';return}
     $('#bWarn').hidden=true;
     msg='您好，我想諮詢「'+v('bType')+'」\n委託方式：'+v('lType').replace(/（.*）/,'')+'\n姓名：'+v('bName')+'\n電話：'+v('bTel')+'\n方便聯絡時段：'+(timeText()||'皆可')+(v('bNote')?'\n補充：'+v('bNote'):'');
   }
-  $('#bookOut').innerHTML='<div class="out" id="msg"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button type="button" id="cpm">複製訊息</button><a class="btn line" target="_blank" rel="noopener" href="'+esc(lineFor(bookKey()))+'">貼到 LINE 傳送</a></div>';
+  $('#bookOut').innerHTML='<div class="out" id="msg"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button type="button" id="cpm">複製訊息 Copy</button><a class="btn line" target="_blank" rel="noopener" href="'+esc(lineFor(bookKey()))+'">貼到 LINE 傳送 Send via LINE</a></div>';
   $('#msg').textContent=msg;$('#cpm').onclick=()=>copy(msg);
 });
+
+function applyLang(l){if(l)LANG=l;try{localStorage.setItem('r8lang',LANG)}catch(e){}
+ document.documentElement.lang={zh:'zh-Hant',en:'en',vi:'vi'}[LANG];
+ document.querySelectorAll('[data-t]').forEach(e=>{if(e.dataset.zh===undefined)e.dataset.zh=e.innerHTML;e.innerHTML=LANG==='zh'?e.dataset.zh:((I18N[LANG]||{})[e.dataset.t]??e.dataset.zh)});
+ document.querySelectorAll('[data-tp]').forEach(e=>{if(e.dataset.zhp===undefined)e.dataset.zhp=e.placeholder;e.placeholder=LANG==='zh'?e.dataset.zhp:((I18N[LANG]||{})[e.dataset.tp]??e.dataset.zhp)});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+ rerender.forEach(f=>{try{f()}catch(e){}});
+ const id=location.hash.slice(1);if(LISTS.some(x=>x.id===id)){const y=scrollY;route();scrollTo(0,y)}else{const p=PG[id]||'home';document.title=p==='home'?(LANG==='zh'?'Room8心寓官方網站':T('pt_home')):T('pt_'+p,PGT[p])+(LANG==='zh'?'｜Room8 心寓':' | Room8')}
+}
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)applyLang(b.dataset.lang)});
+applyLang();
+
 }
 </script>
 </body>
