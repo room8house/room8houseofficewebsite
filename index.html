@@ -555,8 +555,9 @@ if(LISTINGS.length){$('#more').hidden=false;
  const OPT={city:['全部',...CITIES,...uniq(LISTINGS.map(city)).filter(c=>!CITIES.includes(c))],kind:['全部','租屋','商辦'],get sub(){return ['全部',...(SUBS[F.kind]||[])]}};
  const card=x=>'<a class="lcard" href="'+esc(x.url)+'" target="_blank" rel="noopener"><span class="tags"><span class="tag">'+esc(x.tag)+'</span>'+(x.rb?'<span class="tag rb">可租補</span>':'')+'</span><h3>'+esc(x.title)+'</h3>'+(x.meta?'<span class="meta">'+esc(x.meta)+'</span>':'')+(x.price?'<span class="pr">'+esc(x.price)+'</span>':'')+'<span class="go591" aria-hidden="true">→</span></a>';
  const paintF=()=>{document.querySelectorAll('#lfilt .filters').forEach(d=>{const k=d.dataset.f;d.innerHTML=OPT[k].map(o=>'<button type="button" aria-pressed="'+(F[k]===o)+'" data-v="'+esc(o)+'">'+esc(o)+'</button>').join('')});$('#subRow').hidden=F.kind==='全部';$('#subRow span').textContent=F.kind==='租屋'?'房型':'方案'};
- const paintL=()=>{const L=LISTINGS.filter(x=>(F.city==='全部'||city(x)===F.city)&&(F.kind==='全部'||kind(x)===F.kind)&&(F.sub==='全部'||sub(x)===F.sub));
-  $('#lgrid').innerHTML=L.length?uniq(L.map(x=>x.cat)).map(c=>'<h3 class="lsub">'+esc(c)+'</h3><div class="lgrid">'+L.filter(x=>x.cat===c).map(card).join('')+'</div>').join(''):'<p class="lempty">這裡暫時空空的 (｡•́︿•̀｡)<br>我們正在努力找更多好物件，敬請期待！</p>'};
+ const num=x=>+(String(x.price||'').replace(/[^\d]/g,''))||Infinity;
+ const paintL=()=>{const L=LISTINGS.slice().sort((a,b)=>num(a)-num(b)).filter(x=>(F.city==='全部'||city(x)===F.city)&&(F.kind==='全部'||kind(x)===F.kind)&&(F.sub==='全部'||sub(x)===F.sub));
+  $('#lgrid').innerHTML=L.length?uniq(LISTINGS.map(x=>x.cat)).filter(c=>L.some(x=>x.cat===c)).map(c=>'<h3 class="lsub">'+esc(c)+'</h3><div class="lgrid">'+L.filter(x=>x.cat===c).map(card).join('')+'</div>').join(''):'<p class="lempty">這裡暫時空空的 (｡•́︿•̀｡)<br>我們正在努力找更多好物件，敬請期待！</p>'};
  $('#lfilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentElement.dataset.f;F[k]=b.dataset.v;if(k==='kind')F.sub='全部';paintF();paintL()});
  paintF();paintL();}
 $('#tel1').textContent=CONTACT.tel1;$('#tel2').textContent=CONTACT.tel2;
