@@ -321,10 +321,12 @@ footer small{color:#9a9a9a}
     </div>
     <label class="full" id="landBox" hidden><span>1. 委託方式 Service</span><select id="lType"><option value="" data-t="sel">請選擇</option><option value="包租（由我們承租後轉租，每月固定收租）" data-t="lt1">包租（由我們承租後轉租，每月固定收租）</option><option value="代管（協助出租並負責日常管理）" data-t="lt2">代管（協助出租並負責日常管理）</option><option value="代租（協助找到房客、完成簽約）" data-t="lt3">代租（協助找到房客、完成簽約）</option><option value="還不確定，想先了解" data-t="lt4">還不確定，想先了解</option></select></label>
     <label><span id="lName">1. 姓名 Name</span><input id="bName" required placeholder="王小明" data-tp="ph_name" autocomplete="name"></label>
-    <label><span id="lTel">2. 電話 Phone</span><input id="bTel" required type="tel" inputmode="tel" placeholder="0912-345-678" autocomplete="tel"></label>
+    <label><span id="lTel">2. 電話 Phone</span><input id="bTel" required type="tel" inputmode="tel" placeholder="0912-345-678" autocomplete="tel" maxlength="13"></label>
+    <label class="full" id="fromWrap" hidden>來自哪裡（選填）Where are you from? (optional)<select id="bFrom"><option value="" data-t="sel">請選擇</option><option value="越南" data-t="c_vn">越南</option><option value="印尼" data-t="c_id">印尼</option><option value="菲律賓" data-t="c_ph">菲律賓</option><option value="泰國" data-t="c_th">泰國</option><option value="馬來西亞" data-t="c_my">馬來西亞</option><option value="日本" data-t="c_jp">日本</option><option value="韓國" data-t="c_kr">韓國</option><option value="美國" data-t="c_us">美國</option><option value="香港" data-t="c_hk">香港</option><option value="其他" data-t="c_other">其他</option></select></label>
+    <label class="full" id="fromOtherWrap" hidden>國家或地區 Country / region<input id="bFromOther" data-tp="ph_from" placeholder="請填寫國家或地區"></label>
     <div class="full sub" id="tenantBox">
       <label>3. 職業 Occupation<input id="bJob" placeholder="上班族／學生" data-tp="ph_job"></label>
-      <label>4. 年齡 Age<input id="bAge" type="number" inputmode="numeric" min="16" max="99" placeholder="28"></label>
+      <label>4. 年齡 Age<input id="bAge" type="number" inputmode="numeric" min="18" max="99" placeholder="28"></label>
       <label>5. 是否抽菸 Smoker?<select id="bSmoke"><option value="" data-t="sel">請選擇</option><option value="否" data-t="no">否</option><option value="是" data-t="yes">是</option></select></label>
       <label>6. 是否養寵物 Pets?<select id="bPet"><option value="" data-t="sel">請選擇</option><option value="否" data-t="no">否</option><option value="有" data-t="has">有</option></select></label>
       <label class="full" id="petWrap" hidden>寵物種類與數量 Pet type &amp; number<input id="bPetNote" placeholder="例如：貓 1 隻" data-tp="ph_pet"></label>
@@ -368,7 +370,7 @@ footer small{color:#9a9a9a}
 /* ====== 這裡改設定 ====== */
 /* ===== 多語：中文寫在 HTML；這裡放英文、越南文。資訊清單內容不翻譯 ===== */
 const I18N={
-en:{formnote:'Please fill in Chinese or English.',opt_res:'Residential rental',opt_office:'Office space',opt_land:'Landlord services',sel:'Select',ot_office:'Office',ot_reg:'Office (registered address)',
+en:{tel_bad:'Phone number must be 10 digits, e.g. 0912345678.',age_bad:'You must be 18 or older to book a viewing.',ph_from:'Country or region',c_vn:'Vietnam',c_id:'Indonesia',c_ph:'Philippines',c_th:'Thailand',c_my:'Malaysia',c_jp:'Japan',c_kr:'South Korea',c_us:'United States',c_hk:'Hong Kong',c_other:'Other',formnote:'Please fill in Chinese or English.',opt_res:'Residential rental',opt_office:'Office space',opt_land:'Landlord services',sel:'Select',ot_office:'Office',ot_reg:'Office (registered address)',
 lt1:'Master lease (we lease and sublet; fixed monthly rent)',lt2:'Property management (we find tenants and manage)',lt3:'Tenant finding (we find tenants and sign)',lt4:'Not sure yet',no:'No',yes:'Yes',has:'Yes',
 term1:'6 months',term2:'1 year',term3:'2 years',term4:'2+ years',ph_ind:'Design, e-commerce, consulting…',ph_name:'John Wang',ph_job:'Office worker / student',ph_pet:'e.g. 1 cat',ph_rel:'Partner / family / friend',ph_budget:'e.g. 8,000–10,000',ph_note:'Which video brought you here, questions…',
 need_tax:'Tax filing',need_sub:'Rent subsidy',need_reg:'Household registration',q_wd:'Any weekday',q_we:'Any weekend',tip_days:'Or pick dates and tap AM / PM (both OK):',am:'AM',pm:'PM',
@@ -388,7 +390,7 @@ more_show:'Show more',more_hide:'Show less',kw_label:'Keyword: ',open_list:'Open
 copy_list:'Copy guide',copy_link:'Copy link',ask_line:'Ask on LINE',updated:'Updated: ',sources:'Sources: ',copied:'Copied',copy_fail:'Long-press the text to copy',add_line:'Add on LINE',soon:'Coming soon',
 empty:'Nothing here yet (｡•́︿•̀｡)<br>We’re working on bringing you more great places — stay tuned!',month:'/ month',month_up:'/ month+',
 pt_home:'Room8 Dream House',pt_lists:'Guides',pt_rooms:'Rentals',pt_book:'Book a viewing',pt_contact:'Contact'},
-vi:{formnote:'Vui lòng điền bằng tiếng Trung hoặc tiếng Anh.',opt_res:'Thuê nhà ở',opt_office:'Văn phòng',opt_land:'Dịch vụ cho chủ nhà',sel:'Chọn',ot_office:'Thuê văn phòng',ot_reg:'Văn phòng (địa chỉ đăng ký)',
+vi:{tel_bad:'Số điện thoại phải gồm 10 chữ số, ví dụ 0912345678.',age_bad:'Bạn phải từ 18 tuổi trở lên để đặt lịch xem phòng.',ph_from:'Quốc gia hoặc khu vực (tiếng Anh)',c_vn:'Việt Nam',c_id:'Indonesia',c_ph:'Philippines',c_th:'Thái Lan',c_my:'Malaysia',c_jp:'Nhật Bản',c_kr:'Hàn Quốc',c_us:'Hoa Kỳ',c_hk:'Hồng Kông',c_other:'Khác',formnote:'Vui lòng điền bằng tiếng Trung hoặc tiếng Anh.',opt_res:'Thuê nhà ở',opt_office:'Văn phòng',opt_land:'Dịch vụ cho chủ nhà',sel:'Chọn',ot_office:'Thuê văn phòng',ot_reg:'Văn phòng (địa chỉ đăng ký)',
 lt1:'Bao thuê (chúng tôi thuê lại và cho thuê lại, tiền thuê cố định hằng tháng)',lt2:'Quản lý (tìm khách thuê và quản lý hằng ngày)',lt3:'Môi giới cho thuê (tìm khách và ký hợp đồng)',lt4:'Chưa chắc, muốn tìm hiểu',no:'Không',yes:'Có',has:'Có',
 term1:'6 tháng',term2:'1 năm',term3:'2 năm',term4:'Trên 2 năm',ph_ind:'Thiết kế, thương mại điện tử, tư vấn…',ph_name:'Nguyen Van A',ph_job:'Nhân viên văn phòng / sinh viên',ph_pet:'Ví dụ: 1 con mèo',ph_rel:'Bạn đời / gia đình / bạn bè',ph_budget:'Ví dụ: 8.000–10.000',ph_note:'Bạn xem video nào, câu hỏi…',
 need_tax:'Khai thuế',need_sub:'Trợ cấp tiền thuê',need_reg:'Đăng ký hộ khẩu',q_wd:'Ngày thường đều được',q_we:'Cuối tuần đều được',tip_days:'Hoặc chọn ngày, nhấn Sáng / Chiều (chọn cả hai cũng được):',am:'Sáng',pm:'Chiều',
@@ -699,7 +701,7 @@ function grid(){
 $('#filters').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;grid()}};
 grid();rerender.push(grid);
 addEventListener('hashchange',route);route();
-const fields=['lType','oCo','oType','bType','bName','bTel','bJob','bAge','bSmoke','bPet','bPetNote','bPpl','bRel','bDate','bTerm','bBudget','bNote'];
+const fields=['bFrom','bFromOther','lType','oCo','oType','bType','bName','bTel','bJob','bAge','bSmoke','bPet','bPetNote','bPpl','bRel','bDate','bTerm','bBudget','bNote'];
 const WD='日一二三四五六',WDE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const pad=n=>String(n).padStart(2,'0');
 const DAYS=[...Array(10)].map((_,i)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i+1);return{iso:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),lab:(d.getMonth()+1)+'/'+d.getDate(),wd:WD[d.getDay()],di:d.getDay(),we:d.getDay()%6===0}});
@@ -713,33 +715,38 @@ const timeText=()=>{
 };
 const isRent=()=>/住宅/.test($('#bType').value);
 const isOffice=()=>/商務/.test($('#bType').value);
-const syncForm=()=>{$('#tenantBox').hidden=!isRent();const of=isOffice();$('#officeBox').hidden=!of;const ld=/房東/.test($('#bType').value);$('#landBox').hidden=!ld;$('#lName').textContent=of?'3. 承租負責人姓名 Contact person':ld?'2. 姓名 Name':'1. 姓名 Name';$('#lTel').textContent=of?'4. 聯絡電話 Phone':ld?'3. 電話 Phone':'2. 電話 Phone';$('#petWrap').hidden=$('#bPet').value!=='有';$('#relWrap').hidden=!(+$('#bPpl').value>1);syncBook()};
+const syncForm=()=>{$('#fromWrap').hidden=LANG==='zh';$('#fromOtherWrap').hidden=LANG==='zh'||$('#bFrom').value!=='其他';$('#tenantBox').hidden=!isRent();const of=isOffice();$('#officeBox').hidden=!of;const ld=/房東/.test($('#bType').value);$('#landBox').hidden=!ld;$('#lName').textContent=of?'3. 承租負責人姓名 Contact person':ld?'2. 姓名 Name':'1. 姓名 Name';$('#lTel').textContent=of?'4. 聯絡電話 Phone':ld?'3. 電話 Phone':'2. 電話 Phone';$('#petWrap').hidden=$('#bPet').value!=='有';$('#relWrap').hidden=!(+$('#bPpl').value>1);syncBook()};
 try{const d=JSON.parse(localStorage.getItem('r8book')||'{}');fields.forEach(f=>{if(d[f])$('#'+f).value=d[f]});(d.slots||[]).forEach(s=>{const [a,p]=s.split('|');const b=p?document.querySelector('#days .tg[data-d="'+a+'"][data-p="'+p+'"]'):document.querySelector('#quick .tg[data-q="'+a+'"]');if(b)b.setAttribute('aria-pressed','true')});(d.needs||[]).forEach(n=>{const c=[...document.querySelectorAll('.bNeed')].find(x=>x.value===n);if(c)c.checked=true})}catch(e){}
 if(!$('#bType').value)$('#bType').selectedIndex=0;
 syncForm();
-['bType','bPet','bPpl','oType'].forEach(id=>$('#'+id).addEventListener('input',syncForm));
+['bType','bPet','bPpl','oType','bFrom'].forEach(id=>$('#'+id).addEventListener('input',syncForm));
 const needs=()=>[...document.querySelectorAll('.bNeed:checked')].map(c=>c.value);
 $('#bookForm').addEventListener('input',()=>{try{const d=Object.fromEntries(fields.map(f=>[f,$('#'+f).value]));d.needs=needs();try{d.slots=JSON.parse(localStorage.getItem('r8book')||'{}').slots||[]}catch(e){}localStorage.setItem('r8book',JSON.stringify(d))}catch(e){}});
 $('#bookForm').addEventListener('submit',e=>{
   e.preventDefault();
   const v=f=>$('#'+f).value.trim();
+  const warn=m=>{$('#bWarn').textContent=m;$('#bWarn').hidden=false;$('#bookOut').innerHTML=''};
+  if(v('bTel').replace(/\D/g,'').length!==10){warn(T('tel_bad','電話請填 10 碼數字，例如 0912345678。'));$('#bTel').focus();return}
+  if(isRent()&&v('bAge')&&+v('bAge')<18){warn(T('age_bad','需年滿 18 歲才能預約看房。'));$('#bAge').focus();return}
+  const from=LANG==='zh'?'':(v('bFrom')==='其他'?v('bFromOther'):v('bFrom'));
+  const fromLine=from?'\n來自：'+from:'';
   let msg;
   if(isOffice()){
     const miss=[['oCo','從事行業'],['oType','租借內容']].filter(([f])=>!v(f)).map(x=>x[1]);
     if(miss.length){$('#bWarn').textContent=T('fill','還沒填：')+miss.map(V).join(LANG==='zh'?'、':', ');$('#bWarn').hidden=false;$('#bookOut').innerHTML='';return}
     $('#bWarn').hidden=true;
-    msg='您好，我想詢問「商務／辦公空間」\n從事行業：'+v('oCo')+'\n租借內容：'+v('oType')+'\n承租負責人姓名：'+v('bName')+'\n聯絡電話：'+v('bTel')+'\n方便看房時段：'+(timeText()||'皆可，請與我聯絡')+(v('bNote')?'\n補充：'+v('bNote'):'');
+    msg='您好，我想詢問「商務／辦公空間」'+fromLine+'\n從事行業：'+v('oCo')+'\n租借內容：'+v('oType')+'\n承租負責人姓名：'+v('bName')+'\n聯絡電話：'+v('bTel')+'\n方便看房時段：'+(timeText()||'皆可，請與我聯絡')+(v('bNote')?'\n補充：'+v('bNote'):'');
   }else if(isRent()){
     const miss=[['bJob','職業'],['bAge','年齡'],['bSmoke','是否抽菸'],['bPet','是否養寵物'],['bPpl','入住人數'],['bDate','預計入住日'],['bTerm','預計租期'],['bBudget','預算']].filter(([f])=>!v(f)).map(x=>x[1]);
     if(miss.length){$('#bWarn').textContent=T('fill','還沒填：')+miss.map(V).join(LANG==='zh'?'、':', ')+T('fill_more','（完整回答能更快媒合房東）');$('#bWarn').hidden=false;$('#bookOut').innerHTML='';return}
     $('#bWarn').hidden=true;
     const pet=v('bPet')==='有'?'有，'+(v('bPetNote')||'未填種類'):'否';
     const ppl=+v('bPpl');
-    msg='您好，我想預約看「'+v('bType')+'」\n1. 姓名：'+v('bName')+'\n2. 電話：'+v('bTel')+'\n3. 職業：'+v('bJob')+'\n4. 年齡：'+v('bAge')+'\n5. 是否有抽菸：'+v('bSmoke')+'\n6. 是否有養寵物：'+pet+'\n7. 入住人數：'+ppl+' 人\n8. 預計入住日：'+v('bDate')+'\n9. 同住人關係：'+(ppl>1?(v('bRel')||'未填'):'無同住人')+'\n10. 預計租期：'+v('bTerm')+'\n11. 預算：'+v('bBudget')+'\n12. 其他需求：'+(needs().join('、')||'無')+'\n方便看房時段：'+(timeText()||'皆可，請與我聯絡')+(v('bNote')?'\n補充：'+v('bNote'):'');
+    msg='您好，我想預約看「'+v('bType')+'」'+fromLine+'\n1. 姓名：'+v('bName')+'\n2. 電話：'+v('bTel')+'\n3. 職業：'+v('bJob')+'\n4. 年齡：'+v('bAge')+'\n5. 是否有抽菸：'+v('bSmoke')+'\n6. 是否有養寵物：'+pet+'\n7. 入住人數：'+ppl+' 人\n8. 預計入住日：'+v('bDate')+'\n9. 同住人關係：'+(ppl>1?(v('bRel')||'未填'):'無同住人')+'\n10. 預計租期：'+v('bTerm')+'\n11. 預算：'+v('bBudget')+'\n12. 其他需求：'+(needs().join('、')||'無')+'\n方便看房時段：'+(timeText()||'皆可，請與我聯絡')+(v('bNote')?'\n補充：'+v('bNote'):'');
   }else{
     if(!v('lType')){$('#bWarn').textContent=T('fill','還沒填：')+V('委託方式');$('#bWarn').hidden=false;$('#bookOut').innerHTML='';return}
     $('#bWarn').hidden=true;
-    msg='您好，我想諮詢「'+v('bType')+'」\n委託方式：'+v('lType').replace(/（.*）/,'')+'\n姓名：'+v('bName')+'\n電話：'+v('bTel')+'\n方便聯絡時段：'+(timeText()||'皆可')+(v('bNote')?'\n補充：'+v('bNote'):'');
+    msg='您好，我想諮詢「'+v('bType')+'」'+fromLine+'\n委託方式：'+v('lType').replace(/（.*）/,'')+'\n姓名：'+v('bName')+'\n電話：'+v('bTel')+'\n方便聯絡時段：'+(timeText()||'皆可')+(v('bNote')?'\n補充：'+v('bNote'):'');
   }
   $('#bookOut').innerHTML='<div class="out" id="msg"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button type="button" id="cpm">'+T('copy_msg','複製訊息')+'</button><a class="btn line" target="_blank" rel="noopener" href="'+esc(lineFor(bookKey()))+'">'+T('send_line','貼到 LINE 傳送')+'</a></div>';
   $('#msg').textContent=msg;$('#cpm').onclick=()=>copy(msg);
@@ -755,6 +762,7 @@ function applyLang(l){if(l)LANG=l;try{localStorage.setItem('r8lang',LANG)}catch(
 }
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)applyLang(b.dataset.lang)});
 applyLang();
+rerender.push(()=>{try{syncForm()}catch(e){}});
 
 }
 </script>
