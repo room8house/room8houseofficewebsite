@@ -548,13 +548,13 @@ const COMPANY=[['公司名稱','唐昕空間設計有限公司'],['統一編號'
 $('#legal').innerHTML=COMPANY.filter(c=>c[1]).map(c=>'<span>'+esc(c[0])+'：'+esc(c[1])+'</span>').join('');
 $('#toTop').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 if(LISTINGS.length){$('#more').hidden=false;
- const city=x=>x.meta.slice(0,2),kind=x=>x.cat==='住宅'?'出租':'商辦',sub=x=>kind(x)==='出租'?x.tag:(x.tag==='借址登記'?'借址登記':'一般');
+ const city=x=>x.meta.slice(0,2),kind=x=>x.cat==='住宅'?'租屋':'商辦',sub=x=>kind(x)==='租屋'?x.tag:(x.tag==='借址登記'?'借址登記':'一般');
  const F={city:'全部',kind:'全部',sub:'全部'};
  const uniq=a=>[...new Set(a)];
- const CITIES=['台北','新北','桃園'],SUBS={'出租':['套房','雅房'],'商辦':['借址登記','一般']};
- const OPT={city:['全部',...CITIES,...uniq(LISTINGS.map(city)).filter(c=>!CITIES.includes(c))],kind:['全部','出租','商辦'],get sub(){return ['全部',...(SUBS[F.kind]||[])]}};
+ const CITIES=['台北','新北','桃園'],SUBS={'租屋':['套房','雅房'],'商辦':['借址登記','一般']};
+ const OPT={city:['全部',...CITIES,...uniq(LISTINGS.map(city)).filter(c=>!CITIES.includes(c))],kind:['全部','租屋','商辦'],get sub(){return ['全部',...(SUBS[F.kind]||[])]}};
  const card=x=>'<a class="lcard" href="'+esc(x.url)+'" target="_blank" rel="noopener"><span class="tags"><span class="tag">'+esc(x.tag)+'</span>'+(x.rb?'<span class="tag rb">可租補</span>':'')+'</span><h3>'+esc(x.title)+'</h3>'+(x.meta?'<span class="meta">'+esc(x.meta)+'</span>':'')+(x.price?'<span class="pr">'+esc(x.price)+'</span>':'')+'<span class="go591" aria-hidden="true">→</span></a>';
- const paintF=()=>{document.querySelectorAll('#lfilt .filters').forEach(d=>{const k=d.dataset.f;d.innerHTML=OPT[k].map(o=>'<button type="button" aria-pressed="'+(F[k]===o)+'" data-v="'+esc(o)+'">'+esc(o)+'</button>').join('')});$('#subRow').hidden=F.kind==='全部';$('#subRow span').textContent=F.kind==='出租'?'房型':'方案'};
+ const paintF=()=>{document.querySelectorAll('#lfilt .filters').forEach(d=>{const k=d.dataset.f;d.innerHTML=OPT[k].map(o=>'<button type="button" aria-pressed="'+(F[k]===o)+'" data-v="'+esc(o)+'">'+esc(o)+'</button>').join('')});$('#subRow').hidden=F.kind==='全部';$('#subRow span').textContent=F.kind==='租屋'?'房型':'方案'};
  const paintL=()=>{const L=LISTINGS.filter(x=>(F.city==='全部'||city(x)===F.city)&&(F.kind==='全部'||kind(x)===F.kind)&&(F.sub==='全部'||sub(x)===F.sub));
   $('#lgrid').innerHTML=L.length?uniq(L.map(x=>x.cat)).map(c=>'<h3 class="lsub">'+esc(c)+'</h3><div class="lgrid">'+L.filter(x=>x.cat===c).map(card).join('')+'</div>').join(''):'<p class="lempty">這裡暫時空空的 (｡•́︿•̀｡)<br>我們正在努力找更多好物件，敬請期待！</p>'};
  $('#lfilt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.parentElement.dataset.f;F[k]=b.dataset.v;if(k==='kind')F.sub='全部';paintF();paintL()});
