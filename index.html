@@ -112,7 +112,8 @@ a.chip{text-decoration:none;display:inline-flex;align-items:center}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
 .lcard{position:relative;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
 .lcard:hover{border-color:#2a2a2c;transform:translateY(-2px)}
-.lcard .tag{align-self:flex-start;background:#fff6c2;color:#2a2a2c;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px}
+.lcard .tags{display:flex;gap:6px;flex-wrap:wrap}
+.lcard .tag{background:#fff6c2;color:#2a2a2c;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px}.lcard .tag.rb{background:#e3f0ff;color:#1f4f8a}
 .lcard h3{font-size:18px;line-height:1.35;font-weight:500}
 .lcard .meta{color:var(--mute);font-size:14px}
 .lcard .pr{margin-top:auto;padding-top:8px;font-weight:900;font-size:26px;line-height:1.2;white-space:nowrap;padding-right:40px}
@@ -383,16 +384,16 @@ const PHOTOS=[
 ];
 /* 591 物件清單：新增一筆就多一張卡片；全部刪光，整個「更多物件」區塊就不顯示 */
 const LISTINGS=[
- {cat:'住宅',tag:'雅房',title:'昆陽站精裝共生雅房',meta:'台北市南港區・忠孝東路六段・5.5 坪',price:'$10,000 / 月',url:'https://rent.591.com.tw/17973302'},
- {cat:'住宅',tag:'雅房',title:'汐止電梯雅房・近國泰醫院',meta:'新北市汐止區・建成路・5 坪',price:'$7,900 / 月',url:'https://rent.591.com.tw/21741575'},
- {cat:'住宅',tag:'套房',title:'桃園經國路精裝套房',meta:'桃園市桃園區・經國路・5 坪',price:'$8,500 / 月',url:'https://rent.591.com.tw/21739017'},
+ {cat:'住宅',tag:'雅房',title:'昆陽站精裝共生雅房',meta:'台北市南港區・忠孝東路六段・5.5 坪',price:'$10,000 / 月',url:'https://rent.591.com.tw/17973302',rb:true},
+ {cat:'住宅',tag:'雅房',title:'汐止電梯雅房・近國泰醫院',meta:'新北市汐止區・建成路・5 坪',price:'$7,900 / 月',url:'https://rent.591.com.tw/21741575',rb:true},
+ {cat:'住宅',tag:'套房',title:'桃園經國路精裝套房',meta:'桃園市桃園區・經國路・5 坪',price:'$8,500 / 月',url:'https://rent.591.com.tw/21739017',rb:true},
  {cat:'住宅',tag:'雅房',title:'林口街雅房・近廣慈站',meta:'台北市信義區・林口街・5.5 坪',price:'$9,800 / 月',url:'https://rent.591.com.tw/22325362'},
- {cat:'住宅',tag:'雅房',title:'林口街精緻雅房・近永春站',meta:'台北市信義區・林口街・4 坪',price:'$8,500 / 月',url:'https://rent.591.com.tw/22131062'},
- {cat:'住宅',tag:'雅房',title:'信義安和站精裝雅房',meta:'台北市大安區・信義路四段・5.5 坪',price:'$13,900 / 月',url:'https://rent.591.com.tw/21719846'},
+ {cat:'住宅',tag:'雅房',title:'林口街精緻雅房・近永春站',meta:'台北市信義區・林口街・4 坪',price:'$8,500 / 月',url:'https://rent.591.com.tw/22131062',rb:true},
+ {cat:'住宅',tag:'雅房',title:'信義安和站精裝雅房',meta:'台北市大安區・信義路四段・5.5 坪',price:'$13,900 / 月',url:'https://rent.591.com.tw/21719846',rb:true},
  {cat:'住宅',tag:'雅房',title:'內湖拎包入住雅房',meta:'台北市內湖區・新明路・5 坪',price:'$7,500 / 月',url:'https://rent.591.com.tw/21935481'},
  {cat:'住宅',tag:'套房',title:'西園路套房・貓咪友善',meta:'台北市萬華區・西園路二段・7 坪',price:'$15,300 / 月',url:'https://rent.591.com.tw/19693119'},
  {cat:'住宅',tag:'雅房',title:'高質感電梯陽台雅房',meta:'新北市樹林區・大義路・7 坪',price:'$15,000 / 月',url:'https://rent.591.com.tw/17598528'},
- {cat:'住宅',tag:'套房',title:'中壢超大套房・一卡皮箱入住',meta:'桃園市中壢區・五光三街・8 坪',price:'$14,500 / 月',url:'https://rent.591.com.tw/21258059'},
+ {cat:'住宅',tag:'套房',title:'中壢超大套房・一卡皮箱入住',meta:'桃園市中壢區・五光三街・8 坪',price:'$14,500 / 月',url:'https://rent.591.com.tw/21258059',rb:true},
  {cat:'辦公／商用',tag:'辦公室',title:'府中商務中心｜共享辦公室',meta:'新北市板橋區・四川路一段・1～10 人',price:'$8,900 / 月起',url:'https://business.591.com.tw/rent/21899331'},
  {cat:'辦公／商用',tag:'借址登記',title:'工商登記／虛擬辦公室',meta:'新北市板橋區・四川路一段',price:'$1,700 / 月',url:'https://business.591.com.tw/rent/21899397'},
  {cat:'辦公／商用',tag:'場地',title:'板橋府中展場／多功能場地（可日租）',meta:'新北市板橋區・四川路一段・15 坪',price:'$35,000 / 月',url:'https://business.591.com.tw/rent/22142331'},
@@ -552,7 +553,7 @@ if(LISTINGS.length){$('#more').hidden=false;
  const uniq=a=>[...new Set(a)];
  const CITIES=['台北','新北','桃園'],SUBS={'出租':['套房','雅房'],'商辦':['借址登記','一般']};
  const OPT={city:['全部',...CITIES,...uniq(LISTINGS.map(city)).filter(c=>!CITIES.includes(c))],kind:['全部','出租','商辦'],get sub(){return ['全部',...(SUBS[F.kind]||[])]}};
- const card=x=>'<a class="lcard" href="'+esc(x.url)+'" target="_blank" rel="noopener"><span class="tag">'+esc(x.tag)+'</span><h3>'+esc(x.title)+'</h3>'+(x.meta?'<span class="meta">'+esc(x.meta)+'</span>':'')+(x.price?'<span class="pr">'+esc(x.price)+'</span>':'')+'<span class="go591" aria-hidden="true">→</span></a>';
+ const card=x=>'<a class="lcard" href="'+esc(x.url)+'" target="_blank" rel="noopener"><span class="tags"><span class="tag">'+esc(x.tag)+'</span>'+(x.rb?'<span class="tag rb">可租補</span>':'')+'</span><h3>'+esc(x.title)+'</h3>'+(x.meta?'<span class="meta">'+esc(x.meta)+'</span>':'')+(x.price?'<span class="pr">'+esc(x.price)+'</span>':'')+'<span class="go591" aria-hidden="true">→</span></a>';
  const paintF=()=>{document.querySelectorAll('#lfilt .filters').forEach(d=>{const k=d.dataset.f;d.innerHTML=OPT[k].map(o=>'<button type="button" aria-pressed="'+(F[k]===o)+'" data-v="'+esc(o)+'">'+esc(o)+'</button>').join('')});$('#subRow').hidden=F.kind==='全部';$('#subRow span').textContent=F.kind==='出租'?'房型':'方案'};
  const paintL=()=>{const L=LISTINGS.filter(x=>(F.city==='全部'||city(x)===F.city)&&(F.kind==='全部'||kind(x)===F.kind)&&(F.sub==='全部'||sub(x)===F.sub));
   $('#lgrid').innerHTML=L.length?uniq(L.map(x=>x.cat)).map(c=>'<h3 class="lsub">'+esc(c)+'</h3><div class="lgrid">'+L.filter(x=>x.cat===c).map(card).join('')+'</div>').join(''):'<p class="lempty">這裡暫時空空的 (｡•́︿•̀｡)<br>我們正在努力找更多好物件，敬請期待！</p>'};

@@ -42,7 +42,7 @@ claude.ai 預覽（需同步）：https://claude.ai/artifact/7FmZT1HXaV2HUdwtHq5
 
 ## 591 物件（`LISTINGS`）
 「空間出租」頁的「所有刊登物件」。一筆一張卡片，依 `cat`（住宅／辦公／商用）分組：
-`{cat,tag,title,meta,price,url}`。住宅網址 `https://rent.591.com.tw/編號`，商用 `https://business.591.com.tw/rent/編號`。
+`{cat,tag,title,meta,price,url,rb}`；`rb:true` 會在卡片多一個藍色「可租補」標籤（不能租補就不寫）。住宅網址 `https://rent.591.com.tw/編號`，商用 `https://business.591.com.tw/rent/編號`。
 使用者授權可用 Claude in Chrome 讀取自家 591 會員中心更新清單；只讀不改。要看齊三處：開啟中的物件、租屋(住宅)套餐物件（有多個「普通套餐」分頁，每個都要點）、租屋(商用)套餐物件。總數應等於會員中心首頁的「開啟中的物件」數量。不寫限時優惠文字（會過期）。
 
 ## 其他常改設定（都在 `<script>` 裡）
