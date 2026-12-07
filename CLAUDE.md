@@ -2,7 +2,7 @@
 
 正式網址：https://room8houseofficewebsite.vercel.app
 claude.ai 預覽（需同步）：https://claude.ai/artifact/7FmZT1HXaV2HUdwtHq585s
-推到 `main` 後 Vercel 約 1 分鐘自動上線。整個網站只有 `index.html`（加上 photos/ 與圖示），沒有建置步驟。
+推到 `main` 後 Vercel 約 1 分鐘自動上線。整個網站是 `index.html`（加上 photos/、圖示、og/ 分享縮圖、各板塊分享頁資料夾），沒有建置步驟。
 
 ## 跟使用者溝通
 - 一律用繁體中文，口吻簡潔，說清楚改了什麼、在網站哪裡看得到。
@@ -19,7 +19,8 @@ claude.ai 預覽（需同步）：https://claude.ai/artifact/7FmZT1HXaV2HUdwtHq5
 ```
 - 只有簡單條列時可以用 `items:[...]` 取代 `groups`。
 - 表格格子要放連結就寫 `{t:'文字',u:'網址'}`。
-- `id` 會變成清單網址：`https://room8houseofficewebsite.vercel.app/#id`，回覆時給使用者這個網址。
+- `id` 會變成清單網址：`https://room8houseofficewebsite.vercel.app/id`（不要給 `/#id`，那樣分享縮圖會是首頁的），回覆時給使用者這個網址。
+- **新增或改名清單時，也要做分享縮圖**：在 `tools/og.py` 的 `PAGES` 加一筆（type `'list'`），在 `index.html` 的 `SHARE` 加上 id，然後執行 `python3 tools/og.py`，會產生 `og/id.jpg` 與 `id/index.html`。下架清單時把兩邊都拿掉，並刪掉對應資料夾與縮圖。
 - `kw[0]` 會出現在首頁熱門關鍵字按鈕，請用影片裡請觀眾留言的那個詞。
 - `cat:'房東'` 的清單，「加 LINE 問細節」會連房東 LINE；`'工作室'` 連商辦；其他連房客。
 
@@ -36,6 +37,12 @@ claude.ai 預覽（需同步）：https://claude.ai/artifact/7FmZT1HXaV2HUdwtHq5
 2. 用 headless Chrome 分別截 375px（手機）與 1280px（電腦）寬度，確認版面；清單頁用 `index.html#id` 開。
 3. commit 訊息寫清楚改了什麼，推到 `main`。
 4. **同步 claude.ai 預覽網站**：使用者要求兩邊同步。推完後，若有 claude-artifacts 工具，用 `publish_files` 把改過的檔案（通常是 `index.html`；有換照片或圖示也一起）發布到 artifact `32a6b49a-4d51-411b-bd7a-357d7c1d7276`（https://claude.ai/artifact/7FmZT1HXaV2HUdwtHq585s），`mode:"patch"`，先 `get_artifact` 取得 `base_version` 與標題，並帶 `shared_live:"public"`、`artifact_title`。沒有該工具時，在回覆裡告訴使用者這次只更新了正式網站。
+
+## 分享網址與縮圖
+- 貼到 LINE／FB／Threads 的預覽讀不到 `#` 後面，所以每個板塊有自己的分享頁：`/lists`、`/rooms`、`/book`、`/contact` 和各清單 `/id`。分享頁只放該板塊的 og 標題、說明、縮圖，打開後立刻轉到 `/#id`。
+- 在正式網站上，`route()` 會把網址列換成乾淨網址（`cleanUrl`），使用者直接複製網址列就有對的縮圖；claude.ai 預覽版不換。
+- 縮圖與分享頁都由 `tools/og.py` 產生（1200×630，photo／list 兩種樣式），改文字或照片後重新執行即可。改完要同步 claude.ai 預覽時，`og/` 與分享頁資料夾也一起上傳。
+- 預覽平台會快取舊縮圖；改了縮圖後 FB 可用「分享偵錯工具」重新抓。
 
 ## 頁面結構
 單一 `index.html`，用網址 `#` 切換頁面（`route()`）：首頁（`#top` 或空白：搜尋框、照片牆）、`#lists` 資訊清單、`#rooms` 空間出租（府中商務中心＋所有刊登物件）、`#book` 預約看房、`#contact` 聯絡我們、`#清單id` 單一清單頁。區塊用 `data-pg` 標記屬於哪一頁。

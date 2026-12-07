@@ -8,6 +8,12 @@
 <meta property="og:title" content="Room8心寓官方網站">
 <meta property="og:description" content="輸入影片留言關鍵字領清單、預約看房、委託我們管理你的房子。">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Room8 心寓">
+<meta property="og:url" content="https://room8houseofficewebsite.vercel.app/">
+<meta property="og:image" content="https://room8houseofficewebsite.vercel.app/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2a2a2c">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -685,8 +691,13 @@ function show(l,q){
 const PG={lists:'lists',rooms:'rooms',more:'rooms',book:'book',contact:'contact'};
 const PGT={lists:'資訊清單',rooms:'空間出租',book:'預約看房',contact:'聯絡我們'};
 const setNav=p=>document.querySelectorAll('nav .links a').forEach(a=>{if(a.getAttribute('href')==='#'+(p==='home'?'top':p))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+// 正式網站上把網址列換成乾淨網址（/rooms、/tax…），貼給別人時會顯示該板塊的縮圖；分享頁在 /<id>/index.html，由 tools/og.py 產生
+const SHARE=new Set(['lists','rooms','book','contact','contract','subsidy','tax','newcontract']);
+const CLEAN=/(^|\.)vercel\.app$/.test(location.hostname);
+const curId=()=>location.hash.slice(1)||(CLEAN?decodeURIComponent(location.pathname.replace(/^\/+|\/+$/g,'')):'');
+function cleanUrl(id){if(!CLEAN)return;const u=(!id||id==='top')?'/':SHARE.has(id)?'/'+id:null;if(u&&location.pathname+location.hash!==u)history.replaceState(history.state,'',u)}
 function route(){
-  const id=location.hash.slice(1);const l=LISTS.find(x=>x.id===id);const pgs=document.querySelectorAll('[data-pg]');
+  const id=curId();cleanUrl(id);const l=LISTS.find(x=>x.id===id);const pgs=document.querySelectorAll('[data-pg]');
   if(l){pgs.forEach(e=>e.classList.add('off'));$('#listView').hidden=false;show(l);setNav('lists');scrollTo(0,0);return}
   $('#listView').hidden=true;const p=PG[id]||'home';
   pgs.forEach(e=>e.classList.toggle('off',e.dataset.pg!==p));
@@ -705,7 +716,7 @@ function grid(){
 }
 $('#filters').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.c;grid()}};
 grid();rerender.push(grid);
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);addEventListener('popstate',()=>{if(!location.hash)route()});route();
 const fields=['bFrom','bFromOther','lType','oCo','oType','bType','bName','bTel','bJob','bAge','bSmoke','bPet','bPetNote','bPpl','bRel','bDate','bTerm','bBudget','bNote'];
 const WD='日一二三四五六',WDE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const pad=n=>String(n).padStart(2,'0');
@@ -776,7 +787,7 @@ function applyLang(l){if(l)LANG=l;try{localStorage.setItem('r8lang',LANG)}catch(
  document.querySelectorAll('[data-tp]').forEach(e=>{if(e.dataset.zhp===undefined)e.dataset.zhp=e.placeholder;e.placeholder=LANG==='zh'?e.dataset.zhp:((I18N[LANG]||{})[e.dataset.tp]??e.dataset.zhp)});
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
  rerender.forEach(f=>{try{f()}catch(e){}});
- const id=location.hash.slice(1);if(LISTS.some(x=>x.id===id)){const y=scrollY;route();scrollTo(0,y)}else{const p=PG[id]||'home';document.title=p==='home'?(LANG==='zh'?'Room8心寓官方網站':T('pt_home')):T('pt_'+p,PGT[p])+(LANG==='zh'?'｜Room8 心寓':' | Room8')}
+ const id=curId();if(LISTS.some(x=>x.id===id)){const y=scrollY;route();scrollTo(0,y)}else{const p=PG[id]||'home';document.title=p==='home'?(LANG==='zh'?'Room8心寓官方網站':T('pt_home')):T('pt_'+p,PGT[p])+(LANG==='zh'?'｜Room8 心寓':' | Room8')}
 }
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)applyLang(b.dataset.lang)});
 applyLang();
