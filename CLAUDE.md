@@ -39,6 +39,13 @@ claude.ai 預覽（需同步）：https://claude.ai/artifact/7FmZT1HXaV2HUdwtHq5
 4. **同步 claude.ai 預覽網站**：使用者要求兩邊同步。推完後，若有 claude-artifacts 工具，用 `publish_files` 把改過的檔案（通常是 `index.html`；有換照片或圖示也一起）發布到 artifact `32a6b49a-4d51-411b-bd7a-357d7c1d7276`（https://claude.ai/artifact/7FmZT1HXaV2HUdwtHq585s），`mode:"patch"`，先 `get_artifact` 取得 `base_version` 與標題，並帶 `shared_live:"public"`、`artifact_title`。沒有該工具時，在回覆裡告訴使用者這次只更新了正式網站。
 
 ## 分享網址與縮圖
+- **使用者說要某個板塊的網址（例如「出租網址」），直接給下面的網址**，不要給 `/#xxx`：
+  - 首頁 https://room8houseofficewebsite.vercel.app
+  - 資訊清單 https://room8houseofficewebsite.vercel.app/lists
+  - 出租／空間出租／物件 https://room8houseofficewebsite.vercel.app/rooms
+  - 預約看房 https://room8houseofficewebsite.vercel.app/book
+  - 聯絡我們 https://room8houseofficewebsite.vercel.app/contact
+  - 租約 https://room8houseofficewebsite.vercel.app/contract、租補 /subsidy、查稅 /tax、契約 /newcontract
 - 貼到 LINE／FB／Threads 的預覽讀不到 `#` 後面，所以每個板塊有自己的分享頁：`/lists`、`/rooms`、`/book`、`/contact` 和各清單 `/id`。分享頁只放該板塊的 og 標題、說明、縮圖，打開後立刻轉到 `/#id`。
 - 在正式網站上，`route()` 會把網址列換成乾淨網址（`cleanUrl`），使用者直接複製網址列就有對的縮圖；claude.ai 預覽版不換。
 - 縮圖與分享頁都由 `tools/og.py` 產生（1200×630，photo／list 兩種樣式），改文字或照片後重新執行即可。改完要同步 claude.ai 預覽時，`og/` 與分享頁資料夾也一起上傳。
