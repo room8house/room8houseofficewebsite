@@ -436,7 +436,6 @@ const LTR={ /* 物件名稱與地點：591 編號 → [英文名稱, 越南文�
 '21935481':['Move-in-ready room in Neihu','Phòng vào ở ngay tại Neihu','Neihu, Taipei · Xinming Rd. · 5 ping','Neihu, Đài Bắc · đường Xinming · 5 ping'],
 '19693119':['Cat-friendly studio on Xiyuan Rd.','Phòng khép kín đường Xiyuan, cho nuôi mèo','Wanhua, Taipei · Xiyuan Rd. Sec. 2 · 7 ping','Wanhua, Đài Bắc · đường Xiyuan đoạn 2 · 7 ping'],
 '17598528':['Stylish room with balcony, elevator building','Phòng đẹp có ban công, tòa nhà có thang máy','Shulin, New Taipei · Dayi Rd. · 7 ping','Shulin, Tân Bắc · đường Dayi · 7 ping'],
-'21258059':['Spacious move-in-ready studio in Zhongli','Phòng khép kín rộng tại Zhongli, vào ở ngay','Zhongli, Taoyuan · Wuguang 3rd St. · 8 ping','Zhongli, Đào Viên · phố Wuguang 3 · 8 ping'],
 '21899331':['Fuzhong Business Center | Shared offices','Trung tâm văn phòng Fuzhong | Văn phòng chia sẻ','Banqiao, New Taipei · Sichuan Rd. Sec. 1 · 1–10 people','Banqiao, Tân Bắc · đường Sichuan đoạn 1 · 1–10 người'],
 '21899397':['Company registration / virtual office','Đăng ký công ty / văn phòng ảo','Banqiao, New Taipei · Sichuan Rd. Sec. 1','Banqiao, Tân Bắc · đường Sichuan đoạn 1'],
 '22142331':['Banqiao exhibition & event space (daily rental)','Không gian triển lãm, sự kiện tại Banqiao (thuê theo ngày)','Banqiao, New Taipei · Sichuan Rd. Sec. 1 · 15 ping','Banqiao, Tân Bắc · đường Sichuan đoạn 1 · 15 ping'],
@@ -480,18 +479,17 @@ const PHOTOS=[
 ];
 /* 591 物件清單：新增一筆就多一張卡片；全部刪光，整個「更多物件」區塊就不顯示 */
 const LISTINGS=[
- {cat:'住宅',tag:'雅房',title:'昆陽站精裝共生雅房',meta:'台北市南港區・忠孝東路六段・5.5 坪',price:'$10,000 / 月',url:'https://rent.591.com.tw/17973302',rb:true},
+ {cat:'住宅',tag:'雅房',title:'內湖拎包入住雅房',meta:'台北市內湖區・新明路・5 坪',price:'$7,500 / 月',url:'https://rent.591.com.tw/21935481'},
  {cat:'住宅',tag:'雅房',title:'汐止電梯雅房・近國泰醫院',meta:'新北市汐止區・建成路・5 坪',price:'$7,900 / 月',url:'https://rent.591.com.tw/21741575',rb:true},
  {cat:'住宅',tag:'套房',title:'桃園經國路精裝套房',meta:'桃園市桃園區・經國路・5 坪',price:'$8,500 / 月',url:'https://rent.591.com.tw/21739017',rb:true},
- {cat:'住宅',tag:'雅房',title:'林口街雅房・近廣慈站',meta:'台北市信義區・林口街・5.5 坪',price:'$9,800 / 月',url:'https://rent.591.com.tw/22325362'},
  {cat:'住宅',tag:'雅房',title:'林口街精緻雅房・近永春站',meta:'台北市信義區・林口街・4 坪',price:'$8,500 / 月',url:'https://rent.591.com.tw/22131062',rb:true},
+ {cat:'住宅',tag:'雅房',title:'林口街雅房・近廣慈站',meta:'台北市信義區・林口街・5.5 坪',price:'$9,800 / 月',url:'https://rent.591.com.tw/22325362'},
+ {cat:'住宅',tag:'雅房',title:'昆陽站精裝共生雅房',meta:'台北市南港區・忠孝東路六段・5.5 坪',price:'$10,000 / 月',url:'https://rent.591.com.tw/17973302',rb:true},
  {cat:'住宅',tag:'雅房',title:'信義安和站精裝雅房',meta:'台北市大安區・信義路四段・5.5 坪',price:'$13,900 / 月',url:'https://rent.591.com.tw/21719846',rb:true},
- {cat:'住宅',tag:'雅房',title:'內湖拎包入住雅房',meta:'台北市內湖區・新明路・5 坪',price:'$7,500 / 月',url:'https://rent.591.com.tw/21935481'},
- {cat:'住宅',tag:'套房',title:'西園路套房・貓咪友善',meta:'台北市萬華區・西園路二段・7 坪',price:'$15,300 / 月',url:'https://rent.591.com.tw/19693119'},
  {cat:'住宅',tag:'雅房',title:'高質感電梯陽台雅房',meta:'新北市樹林區・大義路・7 坪',price:'$15,000 / 月',url:'https://rent.591.com.tw/17598528'},
- {cat:'住宅',tag:'套房',title:'中壢超大套房・一卡皮箱入住',meta:'桃園市中壢區・五光三街・8 坪',price:'$14,500 / 月',url:'https://rent.591.com.tw/21258059',rb:true},
- {cat:'辦公／商用',tag:'辦公室',title:'府中商務中心｜共享辦公室',meta:'新北市板橋區・四川路一段・1～10 人',price:'$8,900 / 月起',url:'https://business.591.com.tw/rent/21899331'},
+ {cat:'住宅',tag:'套房',title:'西園路套房・貓咪友善',meta:'台北市萬華區・西園路二段・7 坪',price:'$15,300 / 月',url:'https://rent.591.com.tw/19693119'},
  {cat:'辦公／商用',tag:'借址登記',title:'工商登記／虛擬辦公室',meta:'新北市板橋區・四川路一段',price:'$1,700 / 月',url:'https://business.591.com.tw/rent/21899397'},
+ {cat:'辦公／商用',tag:'辦公室',title:'府中商務中心｜共享辦公室',meta:'新北市板橋區・四川路一段・1～10 人',price:'$8,900 / 月起',url:'https://business.591.com.tw/rent/21899331'},
  {cat:'辦公／商用',tag:'場地',title:'板橋府中展場／多功能場地（可日租）',meta:'新北市板橋區・四川路一段・15 坪',price:'$35,000 / 月',url:'https://business.591.com.tw/rent/22142331'},
  {cat:'辦公／商用',tag:'辦公室',title:'台北車站旁辦公室｜三鐵共構',meta:'台北市中正區・忠孝西路一段・23.5 坪',price:'$38,000 / 月',url:'https://business.591.com.tw/rent/22056377'}
 ];
